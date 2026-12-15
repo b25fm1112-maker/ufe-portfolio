@@ -1,0 +1,49 @@
+/* UFE Portfolio — лекцийн зарчмаар нарийвчилсан давхарга (UIX111: Typography & Spacing, UI Өнгө, Mobile UI 01/02, Дизайнд амь).
+   Зөвхөн дотоод хуудсуудад холбогдоно; нүүр хуудас (index.html, туннель) үүнийг ачаалахгүй. */
+
+/* Өнгө — UI-д цэвэр цагаан текст бүү ашигла (7-р долоо хоног). Дэвсгэр, товчны өнгө хэвээр. */
+:root{--ink:#EDEDF2;--ink-2:rgba(237,237,242,.72);--ok:#7BE3A0;--warn:#FFC861;--err:#FF8A85;--info:#9DB7FF}
+body{color:var(--ink)}
+h1,.how h2,.sec h2{color:#F5F5F8}
+
+/* Typography — мөр хоорондын зай: body 1.5, гарчиг 1.1–1.2 (6-р долоо хоног) */
+p,li,.kwi,.fn,.hint,.rolehint,.howai p,dialog p{line-height:1.5}
+h2,h3{line-height:1.2}
+
+/* Underline зөвхөн холбоост: тайлбар нээх "Оноо хэрхэн гардаг вэ?" нь холбоос биш */
+.howai summary{text-decoration:none;list-style:none;gap:8px}
+.howai summary::-webkit-details-marker{display:none}
+.howai summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s ease}
+.howai[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+
+/* Contrast ≥ 4.5:1 — жижиг туслах текстийн бүдгэрэлтийг хамгийн багадаа .62 болгоно */
+.hint,.kpi b small,.f span,.fn,.bah p,.kpi span{opacity:.68!important}
+
+/* Mobile UI: хажуугийн зай 16–24px */
+@media(max-width:600px){.wrap,.pw{padding-left:max(16px,4vw)!important;padding-right:max(16px,4vw)!important}}
+
+/* Бүдүүн хурууны дүрэм — хүрэлтээр удирдах төхөөрөмжид дарах талбай ≥ 44px */
+@media(pointer:coarse){
+ .vs button,.seg2 button,.vw button,.chips button,.kw button,.bak button,.seg button,#ufe-toast button,.howai summary,details>summary,.btn{min-height:44px}
+ .kw button,.bak button{display:inline-flex;align-items:center}
+ .sheet .sh-r{min-height:44px}
+ .sheet .lg button{min-height:36px;min-width:44px}
+ .todo .go{display:inline-flex;align-items:center;min-height:44px;margin:-14px 0}
+}
+
+/* AI үнэлгээ: жишээ өгөгдлийг бодит AI үр дүнгээс тод ялгах (Semantic: шар = анхааруулга) */
+.demo{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:8px;border:1px dashed rgba(255,200,97,.55);color:var(--warn);font:500 12.5px "Inter Tight",sans-serif;opacity:1!important}
+.demo i{font:500 11px "JetBrains Mono",monospace;font-style:normal;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:4px;background:rgba(255,176,32,.16)}
+
+/* Mobile UI 02 — Input талбар: Label · Box · Placeholder · Helper; төлөв: Default / Focused / Filled / Error */
+.card .f input{border:1px solid rgba(237,237,242,.22);border-radius:12px;padding:12px 14px;min-height:48px;background:rgba(255,255,255,.03);transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.card .f input::placeholder{color:rgba(237,237,242,.42)}
+.card .f input:hover{border-color:rgba(237,237,242,.38)}
+.card .f input:focus{border-color:#5A3BFF;box-shadow:0 0 0 3px rgba(90,59,255,.28);background:rgba(90,59,255,.06)}
+.card .f input:not(:placeholder-shown):not(:focus){border-color:rgba(237,237,242,.32)}
+.card .f input[aria-invalid="true"]{border-color:#E5322D!important;box-shadow:0 0 0 3px rgba(229,50,45,.18)!important}
+.card .f .help{display:block;margin:7px 0 0;font:400 12.5px/1.4 Onest,sans-serif;opacity:.68;text-transform:none}
+.card .f .help.err{color:var(--err);opacity:1!important}
+
+/* Дизайнд амь — ноцтой UI-д хурдан (≈0.2с), ease-in-out; хөдөлгөөн багасгах тохиргоог хүндэтгэнэ */
+@media(prefers-reduced-motion:reduce){.howai summary::after,.card .f input{transition:none}}

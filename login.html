@@ -28,6 +28,7 @@
 .rolehint{font-size:14px;line-height:1.5;opacity:.8;margin:2px 0 18px;min-height:42px}
 </style>
 <link rel="stylesheet" href="modern.css">
+<link rel="stylesheet" href="lecture.css">
 </head>
 <body>
 <a class="logo" href="index.html"><img src="logo.png" alt="UFE Tech — нүүр"></a>
@@ -35,8 +36,8 @@
  <span class="mono" style="opacity:.6">Нэвтрэх</span>
  <h1>Тавтай морил</h1>
  <div class="seg" id="seg"><i></i><button type="button" aria-pressed="true" data-r="s">Оюутан</button><button type="button" aria-pressed="false" data-r="e">Ажил олгогч</button></div>
- <label class="f"><span class="mono" id="eL">Сургуулийн и-мэйл</span><input id="em" type="email" autocomplete="off" placeholder="b25xx0000@ufe.edu.mn"></label>
- <label class="f"><span class="mono">Нууц үг</span><input id="pw" type="password" autocomplete="off" placeholder="••••••••"></label>
+ <label class="f"><span class="mono" id="eL">Сургуулийн и-мэйл</span><input id="em" type="email" autocomplete="off" placeholder="b25xx0000@ufe.edu.mn" aria-describedby="emH"><span class="help" id="emH">Хэлбэр: нэр@домэйн.mn</span></label>
+ <label class="f"><span class="mono">Нууц үг</span><input id="pw" type="password" autocomplete="off" placeholder="••••••••" aria-describedby="pwH"><span class="help" id="pwH">Прототип: нууц үг шалгагдахгүй, хадгалагдахгүй</span></label>
  <a class="btn pri sub" id="go" href="review.html">Нэвтрэх</a>
  <p class="rolehint" id="rh">Оюутан: CV-гээ AI-аар үнэлүүлж, портфолиогоо засаж, урилга хүлээн авна.</p>
  <p class="hint">Одоохондоо бөглөх шаардлагагүй, шууд «Нэвтрэх» дарна уу. Мэдээлэл хаашаа ч илгээгдэхгүй.</p>
@@ -46,6 +47,7 @@
 var seg=document.getElementById('seg'),em=document.getElementById('em'),go=document.getElementById('go');
 seg.querySelectorAll('button').forEach(function(b){b.onclick=function(){var e=b.dataset.r==='e';seg.classList.toggle('r',e);seg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
  document.getElementById('eL').textContent=e?'Байгууллагын и-мэйл':'Сургуулийн и-мэйл';document.getElementById('rh').textContent=e?'Ажил олгогч: оюутан хайж, хадгалж, ярилцлагад урина.':'Оюутан: CV-гээ AI-аар үнэлүүлж, портфолиогоо засаж, урилга хүлээн авна.';em.placeholder=e?'hr@company.mn':'b25xx0000@ufe.edu.mn';go.href=e?'employer.html':'review.html'}});
+em.addEventListener('blur',function(){var v=em.value.trim(),bad=v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),h=document.getElementById('emH');em.setAttribute('aria-invalid',bad?'true':'false');h.classList.toggle('err',!!bad);h.textContent=bad?'И-мэйлийн хэлбэр буруу байна. Хэлбэр: нэр@домэйн.mn':'Хэлбэр: нэр@домэйн.mn'});
 go.addEventListener('click',function(){document.getElementById('pw').value='';try{localStorage.setItem('ufe-role',go.href.indexOf('employer')>=0?'employer':'student')}catch(e){}},true);
 document.getElementById('f').onsubmit=function(e){e.preventDefault();go.click()};
 if(location.hash==='#employer')seg.querySelector('[data-r=e]').click();
