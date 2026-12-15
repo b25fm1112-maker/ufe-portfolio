@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UFE Portfolio</title>
+<meta name="claude:search" content="UFE Portfolio — СЭЗИС-ийн UFE Tech оюутнуудын портфолио платформын нүүр хуудас. Хар дэвсгэр дээр 3D зургийн хонгилд портфолио картууд урсаж, доош гүйлгэхэд Байршуул, AI үнэлгээ ав, Урилга ав гэсэн гурван алхам хөдөлгөөнт жишээтэйгээр гарна.">
+<meta name="description" content="UFE Tech оюутнуудын CV, портфолиог нэг дор хадгалж, AI-аар зөвлөгөө өгч, ажил олгогчтой холбох платформын прототип.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&family=Inter+Tight:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+html,body{height:auto!important;min-height:100%}html{overflow-x:hidden;overflow-y:auto}body::before{z-index:5;height:110px}body{overflow:visible!important;margin:0;background:#050505;color:#fff;font-family:Onest,sans-serif}
+canvas{position:fixed;inset:0;display:block;cursor:grab;touch-action:pan-y}
+canvas.drag{cursor:grabbing}
+.hero{position:fixed;inset:0;z-index:2;display:grid;place-items:center;text-align:center;pointer-events:none}
+.hero .in{position:relative}
+.halo{position:absolute;left:50%;top:50%;width:min(860px,96vw);height:min(560px,80vh);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(rgba(7,7,12,.96) 42%,rgba(7,7,12,0) 70%)}
+.pill{display:inline-block;padding:7px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#C9C0FF}
+.stats{list-style:none;display:flex;justify-content:center;align-items:center;margin:30px auto 0;padding:0}
+.stats li{display:flex;align-items:baseline;gap:8px;padding:0 22px}.stats li+li{border-left:1px solid rgba(255,255,255,.16)}
+.stats b{font:500 34px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}.stats li>span{font-size:14px;color:rgba(255,255,255,.55)}
+.av3{display:inline-flex;align-self:center;margin-right:4px}.av3 i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 10px Onest,sans-serif;font-style:normal;color:#fff;background:#24242C;border:2px solid #07070C}.av3 i+i{margin-left:-9px}.av3 i:nth-child(2){background:#33333D}.av3 i:nth-child(3){background:#4A2DFF}
+.disc{display:block;margin-top:22px;opacity:.35}
+.cue{pointer-events:auto;position:absolute;left:50%;bottom:96px;width:24px;height:38px;margin-left:-12px;border:1.5px solid rgba(255,255,255,.35);border-radius:14px}.cue span{position:absolute;left:50%;top:7px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:cue 1.8s ease-in-out infinite}@keyframes cue{60%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+@media(max-width:700px){.stats li{padding:0 12px;gap:5px}.stats b{font-size:24px}.stats li>span{font-size:12px}.av3{display:none}.cue{bottom:90px}}
+@media(prefers-reduced-motion:reduce){.cue span{animation:none}}
+.hero h1{font:500 clamp(38px,5.6vw,84px)/0.95 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:12px 0 16px}
+.hero h1 i{font-style:normal;color:#5A3BFF}
+.hero p{max-width:440px;margin:0 auto;font-size:16px;line-height:1.5;opacity:.7}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px;margin-top:26px}.cta-alt{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;color:#fff;opacity:.75;text-decoration:none;font:500 15px "Inter Tight",sans-serif;transition:opacity .2s}.cta-alt:hover{opacity:1}
+.cta{pointer-events:auto;display:inline-block;background:#fff;color:#050505;text-decoration:none;border-radius:99px;padding:13px 24px;font:500 15px "Inter Tight",sans-serif}
+.how{position:relative;z-index:4;margin-top:100vh;margin-top:100svh;background:#050505;padding:96px 5vw 150px;border-top:1px solid rgba(255,255,255,.1)}
+.how .in{max-width:1180px;margin:0 auto}
+.how h2{font:500 clamp(36px,5vw,64px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:12px 0 36px}
+.how .lead{font-size:16px;opacity:.6;max-width:520px;line-height:1.5;margin-bottom:40px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.st{background:#0E0E10;border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:22px;display:flex;flex-direction:column;min-height:400px}
+.st .n{font:500 12px "JetBrains Mono",monospace;opacity:.5}
+.st h3{font:500 26px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:10px 0 6px}
+.st p{font-size:14px;opacity:.6;line-height:1.5;margin:0 0 18px}
+.demo{margin-top:auto;height:190px;border-radius:14px;background:#050505;border:1px solid rgba(255,255,255,.07);position:relative;overflow:hidden;display:grid;place-items:center}
+.file{width:78%;background:#141418;border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center}
+.file i{flex:none;width:38px;height:46px;border-radius:6px;background:#320AFA;display:grid;place-items:center;font:700 10px "JetBrains Mono",monospace;font-style:normal}
+.file b{display:block;font:500 14px "Inter Tight",sans-serif}.file small{opacity:.5;font-size:12px}
+.pb{height:5px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}.pb s{display:block;height:100%;width:0;background:#5A3BFF;transition:width 1.6s cubic-bezier(.4,0,.2,1)}
+.ok{position:absolute;right:14%;top:22%;width:26px;height:26px;border-radius:50%;background:#fff;color:#050505;display:grid;place-items:center;font-weight:800;font-size:13px;transform:scale(0);transition:transform .4s cubic-bezier(.34,1.56,.64,1) 1.6s}
+.ring{width:120px;height:120px}.ring circle{fill:none;stroke-width:7}.ring .bg{stroke:rgba(255,255,255,.1)}.ring .fg{stroke:#5A3BFF;stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)}
+.sc{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.sc b{font:500 34px "Inter Tight",sans-serif;letter-spacing:-.03em}.sc small{display:block;font:500 10px "JetBrains Mono",monospace;opacity:.5;margin-top:-2px}
+.up{position:absolute;right:12px;top:12px;font:500 11px "JetBrains Mono",monospace;color:#B9ABFF;opacity:0;transition:opacity .4s 1.6s}
+.note{width:82%;background:#141418;border-radius:14px;padding:14px;transform:translateY(130%);opacity:0;transition:transform .6s cubic-bezier(.22,1,.36,1) .3s,opacity .4s .3s}
+.note .r{display:flex;gap:10px;align-items:center}.note .r i{flex:none;width:34px;height:34px;border-radius:10px;background:#1FA34A;display:grid;place-items:center;font:800 13px Onest,sans-serif;font-style:normal}
+.note b{display:block;font:500 14px "Inter Tight",sans-serif}.note small{opacity:.55;font-size:12px}
+.note .bt{display:flex;gap:6px;margin-top:12px}.note .bt span{flex:1;text-align:center;padding:7px;border-radius:99px;font:500 12px "Inter Tight",sans-serif;border:1px solid rgba(255,255,255,.2)}.note .bt span:last-child{background:#fff;color:#050505;border-color:#fff}
+.play .pb s{width:100%}.play .ok{transform:scale(1)}.play .up{opacity:1}.play .note{transform:none;opacity:1}
+.how .cta2{display:inline-block;margin-top:34px;background:#fff;color:#050505;text-decoration:none;border-radius:99px;padding:13px 24px;font:500 15px "Inter Tight",sans-serif}
+.how .smp{margin-top:14px;opacity:.4}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.st{min-height:0}}
+</style>
+<link rel="stylesheet" href="modern.css">
+<style>
+/* 3D утас: доош гүйлгэхэд эргэж, платформын 4 хэсгийг харуулна */
+.sh3{position:relative;z-index:4;height:420vh;margin-top:100vh;margin-top:100svh;background:#07070C;border-top:1px solid rgba(255,255,255,.08)}.sh3+.how{margin-top:0!important}
+.sh3-pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:4vw;max-width:1180px;margin:0 auto;padding:0 5vw;box-sizing:border-box;overflow:hidden}
+.sh3 h2{font:500 clamp(34px,4.6vw,60px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:12px 0 28px}
+.k3l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.k3l li{border-radius:18px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);transition:background .4s,border-color .4s}
+.k3l li.on{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2)}
+.k3{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;border-radius:18px}
+.k3:focus-visible{outline:2px solid #8C7BFF;outline-offset:2px}
+.k3 kbd{flex:none;display:grid;place-items:center;width:40px;height:36px;border-radius:9px;font:700 12px "JetBrains Mono",monospace;color:#fff;background:linear-gradient(#22222C,#15151C);border:1px solid rgba(255,255,255,.14);box-shadow:0 3px 0 #0B0B10,inset 0 1px 0 rgba(255,255,255,.12);transition:transform .25s,box-shadow .25s,background .4s}
+.k3l li.on kbd{background:#4A2DFF;box-shadow:0 1px 0 #24158A;transform:translateY(2px)}
+.k3 b{font:500 20px "Inter Tight",sans-serif;letter-spacing:-.02em;opacity:.55;transition:opacity .3s}
+.k3l li.on .k3 b,.k3:hover b{opacity:1}
+.k3m{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1)}
+.k3m>div{overflow:hidden;padding:0 16px 0 70px}
+.k3l li.on .k3m{grid-template-rows:1fr}
+.k3m p{margin:0 0 10px;font-size:14px;line-height:1.5;opacity:.65}
+.k3m a{display:inline-block;margin-bottom:16px;color:#B9ABFF;text-decoration:none;font:500 14px "Inter Tight",sans-serif}
+.k3m a:hover{color:#fff}
+.k3p{margin-top:18px;opacity:.45}.k3p span{color:#fff;opacity:1}
+.sh3-stage{position:relative;height:100%;display:grid;place-items:center;perspective:1300px}
+.glow{position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(rgba(255,255,255,.08),transparent 65%);filter:blur(30px);z-index:-1}
+.rig{position:relative;width:270px;height:556px;transform-style:preserve-3d;will-change:transform;transform:rotateX(8deg) rotateY(-28deg)}
+.phone{position:absolute;inset:0;transform-style:preserve-3d}
+.ly{position:absolute;inset:0;border-radius:46px;background:#4A4A5E;transform:translateZ(var(--z));box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.ly:nth-child(5){background:linear-gradient(90deg,#8A8AA2,#3A3A4C 40%,#8A8AA2)}
+.pback{position:absolute;inset:0;border-radius:46px;transform:translateZ(-9px) rotateY(180deg);background:linear-gradient(150deg,#3A3A48,#1C1C24);display:grid;place-items:center;border:1px solid rgba(255,255,255,.08);backface-visibility:hidden}
+.pback img{height:34px;opacity:.85}
+.pfront{position:absolute;inset:0;border-radius:46px;transform:translateZ(9px);background:#0D0D12;border:2px solid #8C8CA6;box-shadow:inset 0 0 0 7px #0D0D12,0 0 0 1px rgba(255,255,255,.25),0 40px 90px rgba(0,0,0,.6);backface-visibility:hidden}
+.scrn{position:absolute;inset:9px;border-radius:38px;overflow:hidden;background:linear-gradient(#1C1C24,#101015);color:#fff}
+.scrn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.12),transparent 35%);pointer-events:none}
+.isl{position:absolute;left:50%;top:10px;width:84px;height:24px;margin-left:-42px;border-radius:14px;background:#000;z-index:3}
+.scr{position:absolute;inset:0;padding:48px 16px 16px;opacity:0;transform:translateY(18px) scale(.98);transition:opacity .45s,transform .55s cubic-bezier(.22,1,.36,1);font-family:Onest,sans-serif}
+.scr.on{opacity:1;transform:none}
+.sbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}.sbar b{font:600 20px "Inter Tight",sans-serif;letter-spacing:-.02em}
+.srch{font-size:10px;opacity:.6;padding:6px 9px;border-radius:99px;background:rgba(255,255,255,.08)}
+.bd{font:700 11px Onest;background:#4A2DFF;border-radius:99px;padding:3px 8px}
+.row,.inv{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:rgba(255,255,255,.12);margin-bottom:8px}
+.row i,.inv i{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font:800 12px Onest;font-style:normal;background:#4A2DFF}
+.row span,.inv span{flex:1;min-width:0}.row b,.inv b{display:block;font-size:13px}.row small,.inv small{font-size:10px;opacity:.55}
+.row em{font:700 13px "JetBrains Mono",monospace;font-style:normal;color:#B9ABFF}
+.scr.on .row{animation:rIn .5s cubic-bezier(.22,1,.36,1) both}.scr.on .row:nth-of-type(2){animation-delay:.06s}.scr.on .row:nth-of-type(3){animation-delay:.12s}.scr.on .row:nth-of-type(4){animation-delay:.18s}
+@keyframes rIn{from{opacity:0;transform:translateX(24px)}}
+.pimg{height:170px;border-radius:16px;overflow:hidden;margin-bottom:12px}.pimg img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.2s cubic-bezier(.22,1,.36,1)}.scr.on .pimg img{transform:none}
+.pt{display:block;font-size:15px}.pd{display:block;font-size:11px;opacity:.6;margin:4px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chips span{font:500 9px "JetBrains Mono",monospace;text-transform:uppercase;padding:5px 7px;border-radius:6px;background:rgba(255,255,255,.1)}
+.rg{position:relative;width:150px;height:150px;margin:6px auto 16px}.rg svg{width:100%;height:100%}.rg circle{fill:none;stroke-width:9}.rg .b{stroke:rgba(255,255,255,.1)}
+.rg .f{stroke:#fff;stroke-linecap:round;stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1) .15s}.scr.on .rg .f{stroke-dashoffset:50}
+.rg>span{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.rg b{font:600 40px "Inter Tight",sans-serif;letter-spacing:-.03em}.rg small{font:500 10px "JetBrains Mono",monospace;opacity:.5}
+.tips{list-style:none;margin:0;padding:0}.tips li{display:flex;gap:8px;align-items:center;font-size:11px;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.06);margin-bottom:6px}.tips s{text-decoration:none;color:#7CE0A0;font-weight:800}.tips li:last-child s{color:#B9ABFF}
+.inv.sec{opacity:.7}.ib{display:flex;gap:6px;margin-top:6px}.ib span{flex:1;text-align:center;font-size:11px;padding:9px;border-radius:99px;border:1px solid rgba(255,255,255,.2)}.ib span:last-child{background:#fff;color:#07070C;border-color:#fff;font-weight:600}
+.scr.on .inv{animation:nIn .6s cubic-bezier(.34,1.56,.64,1) both}.scr.on .inv.sec{animation-delay:.12s}@keyframes nIn{from{opacity:0;transform:translateY(-30px) scale(.9)}}
+.fl{position:absolute;padding:9px 14px;border-radius:14px;font:500 12px "JetBrains Mono",monospace;color:#fff;white-space:nowrap;background:rgba(20,18,40,.55);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.f1{left:-120px;top:120px;transform:translateZ(110px)}.f2{right:-110px;top:300px;transform:translateZ(150px)}.f3{left:-70px;bottom:60px;transform:translateZ(70px)}
+@media(max-width:860px){
+ .sh3{height:380vh}
+ .sh3-pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;gap:0;padding:90px 18px 84px}
+ .sh3 h2{margin:6px 0 12px;font-size:30px}
+ .sh3-stage{grid-row:2;min-height:0}.rig{transform:scale(.62)}.fl{display:none}
+ .k3l{flex-direction:row;flex-wrap:wrap;gap:6px}.k3l li{flex:0 0 auto}.k3l li.on{flex:1 0 100%;order:9}
+ .k3l li:not(.on){border-color:transparent;background:none}.k3l li:not(.on) .k3{padding:4px;width:auto}.k3l li:not(.on) .k3m{display:none}.k3l li:not(.on) .k3 b{display:none}
+ .k3m>div{padding-left:16px}.k3p{display:none}
+}
+@media(prefers-reduced-motion:reduce){.scr,.k3m,.pimg img,.rg .f{transition:none}.scr.on .row,.scr.on .inv{animation:none}}
+</style>
+<script src="transition.js"></script>
+<script src="modern.js" defer></script>
+</head>
+<body>
+<div class="logo"><img src="logo.png" alt="UFE Tech"></div>
+<a class="talk" href="login.html">Нэвтрэх</a>
+<div class="hero"><div class="halo"></div><div class="in">
+<h1>Оюутан бүрийн<br>портфолио, <i>нэг дор.</i></h1>
+<p>CV, төслөө нэг дор хадгалж, AI зөвлөгөө аваад ажил олгогчтой холбогдоорой.</p>
+<ul class="stats" aria-label="Платформд"><li><span class="av3" aria-hidden="true"><i>БА</i><i>ТТ</i><i>ГН</i></span><b data-cnt="s">12</b><span>оюутан</span></li><li><b data-cnt="p">12</b><span>төсөл</span></li><li><b data-cnt="d">6</b><span>чиглэл</span></li></ul>
+<div class="ctas"><a class="cta" href="archive.html">Портфолио үзэх</a><a class="cta-alt" href="login.html">Нэвтрэх →</a></div>
+<small class="mono disc">Жишээ өгөгдөл · бодит хүн биш</small>
+</div><a class="cue" href="#inside" aria-label="Доош гүйлгэх"><span></span></a></div>
+<section class="sh3" id="inside" aria-labelledby="shT">
+ <div class="sh3-pin">
+  <div class="sh3-txt">
+   <span class="mono" style="opacity:.6">Платформ дотроос</span>
+   <h2 id="shT">Гартаа барьж үзээрэй.</h2>
+   <ol class="k3l">
+    <li class="on"><button type="button" class="k3" aria-expanded="true" data-k="0"><kbd>01</kbd><b>Архив</b></button><div class="k3m"><div><p>Бүх оюутны портфолиог чиглэл, ур чадвараар шүүж нэг дороос үзнэ.</p><a href="archive.html">Архив үзэх →</a></div></div></li>
+    <li><button type="button" class="k3" aria-expanded="false" data-k="1"><kbd>02</kbd><b>Төслүүд</b></button><div class="k3m"><div><p>Оюутнуудын бодит ажил, багийн гишүүд, ашигласан хэрэгслийг харуулна.</p><a href="projects.html">Төслүүд үзэх →</a></div></div></li>
+    <li><button type="button" class="k3" aria-expanded="false" data-k="2"><kbd>03</kbd><b>AI үнэлгээ</b></button><div class="k3m"><div><p>CV-г оноогоор үнэлж, юуг засвал дээшлэхийг алхам алхмаар хэлнэ.</p><a href="review.html">AI үнэлгээ үзэх →</a></div></div></li>
+    <li><button type="button" class="k3" aria-expanded="false" data-k="3"><kbd>04</kbd><b>Урилга</b></button><div class="k3m"><div><p>Ажил олгогчийн ярилцлагын урилгыг нэг дор хүлээж авна, хариулна.</p><a href="invites.html">Урилга үзэх →</a></div></div></li>
+   </ol>
+   <div class="k3p mono" aria-hidden="true"><span data-c>01</span> / 04</div>
+  </div>
+  <div class="sh3-stage" aria-hidden="true">
+   <div class="rig">
+    <div class="phone">
+     <i class="ly" style="--z:-8px"></i><i class="ly" style="--z:-6px"></i><i class="ly" style="--z:-4px"></i><i class="ly" style="--z:-2px"></i><i class="ly" style="--z:0px"></i><i class="ly" style="--z:2px"></i><i class="ly" style="--z:4px"></i><i class="ly" style="--z:6px"></i><i class="ly" style="--z:8px"></i>
+     <div class="pback"><img src="logo.png" alt=""></div>
+     <div class="pfront"><div class="scrn">
+      <span class="isl"></span>
+      <div class="scr on" data-s="0"><div class="sbar"><b>Архив</b><span class="srch">⌕ UI/UX, Python…</span></div>
+       <div class="row"><i>БА</i><span><b>Б. Анужин</b><small>UI/UX · 3-р курс</small></span><em>84</em></div>
+       <div class="row"><i>ГН</i><span><b>Г. Номин</b><small>Өгөгдөл · 3-р курс</small></span><em>82</em></div>
+       <div class="row"><i>ТТ</i><span><b>Т. Тэмүүлэн</b><small>Програм · 2-р курс</small></span><em>78</em></div>
+       <div class="row"><i>ЭБ</i><span><b>Э. Билгүүн</b><small>Програм · 4-р курс</small></span><em>74</em></div>
+      </div>
+      <div class="scr" data-s="1"><div class="sbar"><b>Төслүүд</b></div>
+       <div class="pimg"><img src="img/p01.jpg" alt=""></div>
+       <b class="pt">Хоолны хүргэлтийн апп</b><small class="pd">Захиалгыг 3 алхамд багасгасан прототип.</small>
+       <div class="chips"><span>Figma</span><span>Судалгаа</span><span>Прототип</span></div>
+      </div>
+      <div class="scr" data-s="2"><div class="sbar"><b>AI үнэлгээ</b></div>
+       <div class="rg"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="b"/><circle cx="60" cy="60" r="50" class="f" transform="rotate(-90 60 60)"/></svg><span><b>84</b><small>/ 100</small></span></div>
+       <ul class="tips"><li><s>✓</s>Төсөл бүрт үр дүнг тоогоор бич</li><li><s>✓</s>Демо линкээ нэм</li><li><s>→</s>Ур чадвараа эрэмбэл</li></ul>
+      </div>
+      <div class="scr" data-s="3"><div class="sbar"><b>Урилга</b><span class="bd">2</span></div>
+       <div class="inv"><i>ЖT</i><span><b>Жишээ Tech</b><small>UI/UX дадлага · ярилцлага</small></span></div>
+       <div class="inv sec"><i>ЖС</i><span><b>Жишээ Студи</b><small>Дизайнер · танилцах уулзалт</small></span></div>
+       <div class="ib"><span>Татгалзах</span><span>Хүлээж авах</span></div>
+      </div>
+     </div></div>
+    </div>
+    <span class="fl f1">AI · 84 / 100</span>
+    <span class="fl f2">+1 урилга</span>
+    <span class="fl f3">12 төсөл</span>
+   </div>
+   <span class="glow"></span>
+  </div>
+ </div>
+</section>
+<section class="how" id="how" aria-labelledby="howT">
+ <div class="in">
+  <span class="mono" style="opacity:.6">Хэрхэн ажилладаг вэ</span>
+  <h2 id="howT">Гурван алхам.</h2>
+  <div class="steps">
+   <article class="st"><span class="n">01</span><h3>Байршуулах</h3><p>CV, төслүүдээ нэг дор оруулна. Таны ажил архивт хадгалагдана.</p>
+    <div class="demo" data-demo><div class="file"><i>PDF</i><div style="flex:1"><b>Anujin_CV.pdf</b><small>Байршуулж байна…</small><div class="pb"><s></s></div></div></div><span class="ok">✓</span></div></article>
+   <article class="st"><span class="n">02</span><h3>AI үнэлгээ авах</h3><p>AI оноо, сул тал, дараагийн алхмыг хэлнэ. Засах бүрт ахиц харагдана.</p>
+    <div class="demo" data-demo><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" transform="rotate(-90 60 60)" stroke-dasharray="314" stroke-dashoffset="119"/></svg><div class="sc"><div><b data-n>62</b><small>/ 100</small></div></div><span class="up">↑ +22</span></div></article>
+   <article class="st"><span class="n">03</span><h3>Урилга авах</h3><p>Ажил олгогч таны портфолиог үзээд ярилцлагад урина.</p>
+    <div class="demo" data-demo><div class="note"><div class="r"><i>ЖT</i><div><b>Жишээ Tech</b><small>UI/UX дадлага · ярилцлагад урьлаа</small></div></div><div class="bt"><span>Татгалзах</span><span>Хүлээж авах</span></div></div></div></article>
+  </div>
+  <div class="ctas" style="justify-content:flex-start;margin-top:34px"><a class="cta2" href="login.html" style="margin-top:0">Портфолиогоо байршуулах</a><a class="cta-alt" href="login.html#employer">Ажил олгогч уу? Нэвтрэх →</a></div>
+ </div>
+</section>
+
+
+<script>
+/* 3D утас: биеийн гүйлгэлтээр (body scroll) эргэлт, идэвхтэй хэсгийг тооцно */
+(function(){var sec=document.getElementById('inside');if(!sec)return;
+ var sc=window,rig=sec.querySelector('.rig'),L=[].slice.call(sec.querySelectorAll('.k3l li')),S=[].slice.call(sec.querySelectorAll('.scr')),cnt=sec.querySelector('[data-c]'),
+  rd=matchMedia('(prefers-reduced-motion: reduce)').matches,mob=matchMedia('(max-width:860px)'),fine=matchMedia('(hover:hover) and (pointer:fine)').matches,
+  cur=-1,p=0,ry=-28,rx=8,ty=0,tx=0,mx=0,my=0,raf=0,N=L.length;
+ function prog(){var top=sec.offsetTop,h=sec.offsetHeight-innerHeight;return Math.max(0,Math.min(1,(scrollY-top)/h))}
+ function set(i){if(i===cur)return;cur=i;L.forEach(function(li,j){var on=j===i;li.classList.toggle('on',on);li.querySelector('.k3').setAttribute('aria-expanded',on)});S.forEach(function(s,j){s.classList.toggle('on',j===i)});if(cnt)cnt.textContent=('0'+(i+1)).slice(-2)}
+ function frame(){raf=0;p=prog();set(Math.min(N-1,Math.floor(p*N)));
+  var try_=rd?-14:-34+p*68+mx*8,trx=rd?6:10-p*8-my*6,tsc=mob.matches?.62:1;
+  ry+=(try_-ry)*(rd?1:.12);rx+=(trx-rx)*(rd?1:.12);
+  var bob=rd?0:Math.sin(p*Math.PI*N)*10;
+  rig.style.transform='translateY('+bob+'px) scale('+tsc+') rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';
+  if(!rd&&(Math.abs(try_-ry)>.05||Math.abs(trx-rx)>.05))req()}
+ function req(){if(!raf)raf=requestAnimationFrame(frame)}
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+ if(fine&&!rd)sec.addEventListener('pointermove',function(e){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;req()});
+ L.forEach(function(li,i){li.querySelector('.k3').addEventListener('click',function(){var top=sec.offsetTop,h=sec.offsetHeight-innerHeight;sc.scrollTo({top:top+h*(i+.5)/N,behavior:rd?'auto':'smooth'})})});
+ req();})();
+</script>
+<nav class="dock"><a href="archive.html">Архив</a><a href="projects.html">Төслүүд</a><a href="review.html">AI үнэлгээ</a><a href="invites.html">Урилга</a></nav>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{/* Тоо: жишээ өгөгдлөөс, тоолж өснө */const U=window.UFE,rd=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('[data-cnt]').forEach(b=>{const k=b.dataset.cnt,n=!U?+b.textContent:k==='s'?U.S.length:k==='p'?U.P.length:new Set(U.S.map(x=>x[1])).size;if(rd){b.textContent=n;return}const t0=performance.now()+500;(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/1100));b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)});
+ /* Нэвтрээгүй бол AI үнэлгээ, Урилга руу нэвтрэлтээр орно */
+ let r=null;try{r=localStorage.getItem('ufe-role')}catch(e){}
+ if(!r)document.querySelectorAll('#inside a[href="review.html"],#inside a[href="invites.html"]').forEach(a=>{a.href='login.html';a.textContent='Нэвтэрч үзэх →'});
+ if(r==='employer')document.querySelectorAll('#inside a[href="review.html"],#inside a[href="invites.html"]').forEach(a=>{a.href='employer.html';a.textContent='Самбар үзэх →'})});
+{const alt=document.querySelector('.cta-alt');let rl=null;try{rl=localStorage.getItem('ufe-role')}catch(e){}
+ if(alt&&rl==='employer'){alt.textContent='Ажил олгогчийн самбар →';alt.href='employer.html'}else if(alt&&rl==='student'){alt.textContent='Миний портфолио →';alt.href='student.html#0'}}
+{const hero=document.querySelector('.hero'),rd=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ addEventListener('scroll',()=>{const k=Math.min(1,scrollY/(innerHeight*.55));hero.style.opacity=1-k;hero.style.transform='translateY('+(-k*40)+'px)'},{passive:true});
+ function run(d){d.classList.remove('play');void d.offsetWidth;d.classList.add('play');const sm=d.querySelector('.file small');if(sm){sm.textContent='Байршуулж байна…';clearTimeout(d._t);d._t=setTimeout(()=>{sm.textContent='Байршлаа · архивт хадгалагдлаа'},rd?0:1600)}const n=d.querySelector('[data-n]'),fg=d.querySelector('.fg');
+  if(fg){fg.style.strokeDashoffset=314*(1-.84)}
+  if(n){const t0=performance.now();(function f(){const p=Math.min(1,(performance.now()-t0)/1600),e=1-Math.pow(1-p,3);n.textContent=Math.round(62+22*e);if(p<1&&!rd)requestAnimationFrame(f);else n.textContent=84})()}}
+ function reset(d){d.classList.remove('play');const sm=d.querySelector('.file small');if(sm){clearTimeout(d._t);sm.textContent='Байршуулж байна…'}const n=d.querySelector('[data-n]'),fg=d.querySelector('.fg');if(n)n.textContent=62;if(fg)fg.style.strokeDashoffset=314*(1-.62)}
+ const D=[...document.querySelectorAll('[data-demo]')],T=new Map();
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const d=e.target;if(e.isIntersecting){run(d);if(!rd)T.set(d,setInterval(()=>{reset(d);setTimeout(()=>run(d),400)},6000))}else{clearInterval(T.get(d));reset(d)}}),{threshold:.5});
+ D.forEach(d=>{reset(d);io.observe(d)});}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="data.js"></script>
+<script>
+(function(){if(!window.THREE)return; /* CDN ачаалагдаагүй бол гарчиг, алхмууд хонгилгүйгээр ажиллана */
+var BG=0x07070C,renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(BG);
+renderer.outputEncoding=THREE.sRGBEncoding;document.body.prepend(renderer.domElement);
+var scene=new THREE.Scene();scene.fog=new THREE.Fog(BG,4,20);
+var cam=new THREE.PerspectiveCamera(70,1,.1,60);
+var P=[["Б. Анужин","UI/UX дизайн","3-р курс",["Figma","Судалгаа","Прототип"],86],["Т. Тэмүүлэн","Програм хангамж","2-р курс",["Python","Git","SQL"],78],["Г. Номин","Өгөгдлийн шинжилгээ","3-р курс",["Excel","Power BI","Python"],82],["Э. Билгүүн","Мэдээллийн технологи","4-р курс",["Сүлжээ","Linux","Cloud"],74],["С. Мишээл","График дизайн","2-р курс",["Брэнд","Illustrator","Motion"],88],["Д. Хүслэн","Веб хөгжүүлэлт","1-р курс",["HTML/CSS","JS","React"],69],["О. Энхжин","Маркетинг","3-р курс",["Контент","SEO","Судалгаа"],80],["Ц. Ариунболд","AI / ML","4-р курс",["PyTorch","Статистик","NLP"],84],["Н. Сарнай","Мобайл апп","2-р курс",["Flutter","UI","API"],76],["Ж. Төгөлдөр","Санхүүгийн технологи","3-р курс",["Excel","Модел","Python"],79]];
+var C=["#320AFA","#5A3BFF","#1E5BFF","#7A4DFF","#2A2AD6","#4B6BFF"];
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+var IM={"Б. Анужин":[1],"Т. Тэмүүлэн":[2],"Г. Номин":[3],"Э. Билгүүн":[6],"С. Мишээл":[4],"Д. Хүслэн":[9,11],"О. Энхжин":[7],"Ц. Ариунболд":[5],"Н. Сарнай":[1,9],"Ж. Төгөлдөр":[3,12]},
+ LAY=[0,1,3,1,4,5,2,5,0,3],PT=["Хоолны хүргэлтийн апп","Номын сангийн систем","Оюутны зардлын дашбоард","UFE клубын брэнд","Монгол хэлний чатбот","Хүлэмжийн IoT","Кофе шопын судалгаа","Хөдөлгөөнт постер цуврал","Оюутны карт апп","Ангийн ирц таних","Портфолио вебсайт","Зах зээлийн таамаг"],ACC=["#320AFA","#0E8A6B","#C42B26","#2E7D32","#E2611B","#5B2BD6","#B8336A","#1565C0","#D81B60","#00838F"],CACHE={};
+function pic(n){if(CACHE[n])return CACHE[n];var m=new Image();m.src='img/p'+('0'+n).slice(-2)+'.jpg';return CACHE[n]=m}
+function tex(i){var c=document.createElement('canvas');c.width=680;c.height=480;var g=c.getContext('2d'),k=i%P.length,p=P[k],tx=new THREE.CanvasTexture(c);
+ tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;tx.wrapS=THREE.RepeatWrapping;tx.repeat.x=-1;
+ var ims=(IM[p[0]]||[k%12+1]).map(pic),A=ims[0],B=ims[1]||ims[0],acc=ACC[k],lay=LAY[k],first=p[0].split(' ').pop();
+ ims.forEach(function(m){if(!m.complete)m.addEventListener('load',draw)});
+ function img(m,x,y,w,h,r,z){g.save();rr(g,x,y,w,h,r||0);g.clip();g.fillStyle='#2a2a30';g.fillRect(x,y,w,h);
+  if(m.complete&&m.naturalWidth){var q=Math.max(w/m.naturalWidth,h/m.naturalHeight)*(z||1),iw=m.naturalWidth*q,ih=m.naturalHeight*q;g.drawImage(m,x+(w-iw)/2,y+(h-ih)/2,iw,ih)}g.restore()}
+ function fit(t,max,sz,f){do{g.font=f.replace('$',sz)}while(g.measureText(t).width>max&&(sz-=2)>10);return sz}
+ function mono(t,x,y,col,al){g.font='600 15px "JetBrains Mono", monospace';g.fillStyle=col;g.textAlign=al||'left';g.fillText(t,x,y);g.textAlign='left'}
+ function tag(){g.font='600 12px "JetBrains Mono", monospace';var t='ЖИШЭЭ ДЭЛГЭЦ',w=g.measureText(t).width+20;rr(g,646-w,22,w,26,13);g.fillStyle='rgba(0,0,0,.55)';g.fill();g.fillStyle='#fff';g.fillText(t,656-w,40)}
+ function foot(col){mono(p[1].toUpperCase(),34,452,col);mono(p[2].toUpperCase(),646,452,col,'right')}
+ function T(t,x,y,f,col,al){g.font=f;g.fillStyle=col;g.textAlign=al||'left';g.fillText(t,x,y);g.textAlign='left'}
+ function box(x,y,w,h,r,col){rr(g,x,y,w,h,r);g.fillStyle=col;g.fill()}
+ function bars(x,y,ws,col){ws.forEach(function(w,j){box(x,y+j*14,w,6,3,col)})}
+ function chrome(dk){g.fillStyle=dk?'#1c1c22':'#E9E9EC';g.fillRect(4,4,672,44);['#FF5F57','#FEBC2E','#28C840'].forEach(function(c,j){g.beginPath();g.arc(30+j*20,26,6,0,7);g.fillStyle=c;g.fill()});
+  box(100,13,420,26,8,dk?'#2a2a32':'#fff');T('🔒 '+first.toLowerCase()+'.ufe.mn',116,31,'500 13px "JetBrains Mono", monospace',dk?'rgba(255,255,255,.65)':'#555')}
+ function nav(dk,x0){var c=dk?'rgba(255,255,255,.8)':'#222';T(first,x0||30,84,'700 18px "Inter Tight", Onest, sans-serif',c);T('Ажлууд    Тухай    Холбогдох',650,84,'500 13px "Inter Tight", Onest, sans-serif',dk?'rgba(255,255,255,.55)':'#666','right')}
+ function chips(x,y,col,bg){g.font='600 12px "Inter Tight", Onest, sans-serif';p[3].forEach(function(s){var w=g.measureText(s).width+20;box(x,y,w,24,12,bg);T(s,x+10,y+16,'600 12px "Inter Tight", Onest, sans-serif',col);x+=w+6})}
+ function draw(){g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.filter='none';g.clearRect(0,0,680,480);g.save();rr(g,4,4,672,472,24);g.clip();
+  var pt=PT[(IM[p[0]]||[1])[0]-1],pt2=PT[(IM[p[0]]||[1,1])[ims.length>1?1:0]-1];
+  if(lay==0){/* минимал цагаан */g.fillStyle='#FAFAF8';g.fillRect(4,4,672,472);chrome();nav();
+   T('Сайн уу, би '+first+'.',30,150,'700 36px "Inter Tight", Onest, sans-serif','#111');T(p[1]+' — хэрэглэгчийн асуудлаас эхэлдэг.',30,184,'400 18px "Inter Tight", Onest, sans-serif','#666');
+   chips(30,204,'#333','#ECECEC');
+   img(A,30,250,300,176,12);img(B,350,250,300,176,12,ims.length>1?1:1.5);T(pt,30,450,'600 14px "Inter Tight", Onest, sans-serif','#111');T(ims.length>1?pt2:'Кейс судалгаа',350,450,'600 14px "Inter Tight", Onest, sans-serif','#111')}
+  else if(lay==1){/* хар хөгжүүлэгч */g.fillStyle='#0D1117';g.fillRect(4,4,672,472);chrome(1);nav(1);
+   T('~/'+first.toLowerCase(),30,140,'700 34px "JetBrains Mono", monospace','#fff');T('$ '+p[1].toLowerCase()+' · '+p[2],30,172,'500 15px "JetBrains Mono", monospace',acc);
+   box(30,196,300,150,10,'#161B22');['const stack = [','  "'+p[3].join('", "')+'"','];','deploy(project);'].forEach(function(l,j){T(l,46,226+j*24,'500 13px "JetBrains Mono", monospace',j==1?'#7EE787':'#C9D1D9')});
+   img(A,350,196,300,150,10);T('★ '+pt,350,372,'600 15px "Inter Tight", Onest, sans-serif','#fff');T('README · демо · код',350,394,'500 12px "JetBrains Mono", monospace','rgba(255,255,255,.5)');
+   for(var j=0;j<26;j++)for(var r2=0;r2<4;r2++){box(30+j*11.5,374+r2*12,9,9,2,['#161B22','#0E4429','#26A641','#39D353'][(j*7+r2*3+k)%4])}}
+  else if(lay==2){/* сэтгүүл */g.fillStyle='#F3EEE4';g.fillRect(4,4,672,472);chrome();nav();
+   T(first,30,178,'italic 700 72px Georgia, serif','#1a1a1a');T(p[1].toUpperCase()+' · '+p[2].toUpperCase(),32,206,'600 12px "JetBrains Mono", monospace',acc);
+   img(A,30,226,330,214,4);T('Онцлох кейс',382,246,'600 12px "JetBrains Mono", monospace','#888');T(pt,382,276,'700 22px Georgia, serif','#1a1a1a');
+   bars(382,298,[260,250,268,200,240,120],'#D8D0C2');box(382,398,140,34,17,'#1a1a1a');T('Кейс унших →',400,420,'600 13px "Inter Tight", Onest, sans-serif','#fff')}
+  else if(lay==3){/* дашбоард */g.fillStyle='#F4F6FA';g.fillRect(4,4,672,472);chrome();g.fillStyle='#fff';g.fillRect(4,48,150,428);T(first,22,84,'700 17px "Inter Tight", Onest, sans-serif','#111');
+   ['Нүүр','Төслүүд','Дашбоард','Тайлан','Холбогдох'].forEach(function(s,j){if(j==2)box(14,104+j*34,128,28,8,acc+'22');T(s,26,123+j*34,'500 13px "Inter Tight", Onest, sans-serif',j==2?acc:'#666')});
+   [['Төсөл',String(ims.length+2)],['Хэрэгсэл',String(p[3].length)],['Курс',p[2].split('-')[0]]].forEach(function(o,j){box(172+j*166,66,154,74,12,'#fff');T(o[0],188+j*166,92,'500 12px "Inter Tight", Onest, sans-serif','#888');T(o[1],188+j*166,126,'700 28px "Inter Tight", Onest, sans-serif','#111')});
+   box(172,154,488,170,12,'#fff');T(pt,190,180,'600 14px "Inter Tight", Onest, sans-serif','#111');g.beginPath();[0,30,22,48,40,70,58,86,80,100].forEach(function(v2,j){var x=196+j*48,y=306-v2*1.0;j?g.lineTo(x,y):g.moveTo(x,y)});g.strokeStyle=acc;g.lineWidth=3;g.stroke();
+   img(A,172,338,236,124,12);img(B,424,338,236,124,12,ims.length>1?1:1.6)}
+  else if(lay==4){/* бруталист дизайнер */g.fillStyle=acc;g.fillRect(4,4,672,472);chrome();nav(1);
+   g.fillStyle='#fff';fit(first.toUpperCase(),620,110,'900 $px Onest, sans-serif');g.fillText(first.toUpperCase(),26,200);
+   [[A,30,226,-3],[B,240,236,2],[A,450,222,-1]].forEach(function(o,j){g.save();g.translate(o[1]+95,o[2]+100);g.rotate(o[3]*Math.PI/180);box(-100,-100,200,200,0,'#fff');img(o[0],-92,-92,184,184,0,j==2?1.7:1);g.restore()});
+   T('БРЭНД · ПОСТЕР · MOTION',30,460,'700 13px "JetBrains Mono", monospace','#fff')}
+  else{/* бэнто */g.fillStyle='#0B0B0F';g.fillRect(4,4,672,472);chrome(1);
+   box(20,62,210,190,16,acc);T(first,40,110,'700 30px "Inter Tight", Onest, sans-serif','#fff');T(p[1],40,136,'500 14px "Inter Tight", Onest, sans-serif','rgba(255,255,255,.8)');box(40,196,120,34,17,'#fff');T('Холбогдох',62,218,'600 13px "Inter Tight", Onest, sans-serif','#111');
+   img(A,240,62,420,190,16);box(20,262,210,196,16,'#17171D');T('УР ЧАДВАР',40,292,'600 11px "JetBrains Mono", monospace','rgba(255,255,255,.5)');p[3].forEach(function(s,j){T('● '+s,40,324+j*30,'500 15px "Inter Tight", Onest, sans-serif','#fff')});
+   img(B,240,262,206,196,16,ims.length>1?1:1.6);box(456,262,204,196,16,'#17171D');T(String(ims.length),476,340,'800 64px Onest, sans-serif','#fff');T('төсөл · '+p[2],476,370,'500 13px "Inter Tight", Onest, sans-serif','rgba(255,255,255,.6)');T(pt,476,436,'600 12px "Inter Tight", Onest, sans-serif',acc)}
+  g.restore();tag();tx.needsUpdate=true}
+ draw();if(document.fonts)document.fonts.ready.then(draw);return tx}
+/* Алтан өнцгийн спираль: карт бүр 137.5°-аар эргэж, гүнд тасралтгүй урсана — хатуу цагираг биш */
+var R=4.6,N=36,DZ=.56,L=N*DZ,W=3.3,H=2.33,GA=Math.PI*(3-Math.sqrt(5)),items=[];
+for(var i=0;i<N;i++){var th=W/R;
+ var geo=new THREE.CylinderGeometry(R,R,H,24,1,true,-th/2,th);geo.rotateX(Math.PI/2);
+ var m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tex(i),side:THREE.BackSide,transparent:true}));
+ scene.add(m);items.push({m:m,z:-i*DZ,a:i*GA,rw:1+.07*Math.sin(i*1.7)});}
+var camZ=0,v=.02,tv=.02,down=false,ly=0,lx=0,mx=0,my=0,spin=0,vs=0,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var el=renderer.domElement;
+function rs(){var w=innerWidth,h=innerHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.fov=w<700?85:70;cam.updateProjectionMatrix()}rs();addEventListener('resize',rs);
+el.addEventListener('pointerdown',function(e){down=true;lx=e.clientX;ly=e.clientY;el.classList.add('drag');el.setPointerCapture(e.pointerId)});
+addEventListener('pointermove',function(e){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;if(!down)return;var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;v=-dy*.02;vs=dx*.002});
+addEventListener('pointerup',function(){down=false;el.classList.remove('drag')});addEventListener('pointercancel',function(){down=false;el.classList.remove('drag')});
+addEventListener('wheel',function(e){v+=e.deltaY*.0015},{passive:true});
+function mod(a,n){return((a%n)+n)%n}
+var T0=performance.now();if(document.prerendering)document.addEventListener('prerenderingchange',function(){T0=performance.now()},{once:true});
+(function loop(){if(scrollY>innerHeight*1.05){requestAnimationFrame(loop);return}v+=((reduce?0:tv)-v)*.04;camZ-=v;vs*=.95;spin+=vs;
+ for(var i=0;i<items.length;i++){var it=items[i],z=mod(it.z-camZ,L)-L+2;it.m.position.z=z;it.m.rotation.z=it.a+z*.09;var ep=reduce?1:Math.max(0,Math.min(1,(performance.now()-T0-i*45)/1300)),ek=1+(1-(1-Math.pow(1-ep,3)))*2.6;it.m.scale.set(ek*it.rw,ek*it.rw,1);var f=Math.min(1,(2-z)/2.5);it.m.material.opacity=Math.max(0,Math.min(1,f));}
+ scene.rotation.z=spin;cam.position.x+=(mx*.6-cam.position.x)*.05;cam.position.y+=(-my*.4-cam.position.y)*.05;cam.lookAt(0,0,-10);
+ renderer.render(scene,cam);requestAnimationFrame(loop)})();
+})();
+</script>
+</body>
+</html>

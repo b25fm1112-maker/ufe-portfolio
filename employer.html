@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UFE Portfolio — Ажил олгогчийн самбар</title>
+<meta name="claude:search" content="UFE Portfolio-ийн ажил олгогчийн самбар. Хадгалсан оюутнуудын жагсаалт чиглэл, курс, төслийн тоотойгоо гарч, портфолиог нь нээх эсвэл огноо, цаг, хэлбэр сонгоод ярилцлагад урих цонх гарна. Илгээсэн урилгын төлөв хүлээгдэж буй, хүлээж авсан, татгалзсан гэж харагдана.">
+<meta name="description" content="Ажил олгогч оюутныг хадгалж, ярилцлагад урих самбар (жишээ).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800;900&family=Inter+Tight:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<script src="transition.js"></script>
+<script src="modern.js" defer></script>
+<style>
+body{overflow:auto}
+.wrap{max-width:900px;margin:0 auto;padding:13vh 5vw 140px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.stats{display:flex;gap:28px;margin:6px 0 26px}
+.stats b{display:block;font:500 40px/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.stats span{opacity:.5}
+.list{margin-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+.item{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.12);transition:opacity .4s,transform .4s}
+.item.out{opacity:0;transform:translateX(30px)}
+.av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 16px Onest,sans-serif;background:#320AFA}
+.item h3{font:500 21px/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.item p{font-size:14px;opacity:.6;margin-top:4px}
+.act{display:flex;gap:8px;align-items:center}
+.sc{font:500 13px "Inter Tight",sans-serif;opacity:.7;margin-right:6px;white-space:nowrap}
+.st{padding:8px 14px;border-radius:99px;font:500 13px "Inter Tight",sans-serif;background:rgba(255,255,255,.1)}
+.st.ok{background:#320AFA}.st.no{background:rgba(229,50,45,.25)}
+.empty{padding:40px 0;opacity:.5;font-size:15px}
+.empty a{color:#fff}
+.tabrow{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:22px}.tabrow .chips{margin:0}
+.tools2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tools2 .btn{min-height:36px;padding:8px 16px;font-size:13px}.tools2:empty{display:none}.tools2 .mono{opacity:.65}
+.pk{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px dashed rgba(255,255,255,.35);cursor:pointer}.pk input{width:22px;height:22px;accent-color:#5A3BFF;cursor:pointer}
+.cbar{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 32px);background:#fff;color:#050505;border-radius:99px;padding:6px 6px 6px 18px;box-shadow:0 14px 40px rgba(0,0,0,.45);font:500 14px "Inter Tight",sans-serif}
+.cbar .btn.pri{background:#320AFA;color:#fff;border-color:#320AFA}.cbar .btn[disabled]{opacity:.35;cursor:default}
+#cmpD{width:min(940px,94vw)}.ctw{overflow:auto;max-height:62vh;margin-bottom:6px}
+.ct{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}.ct th,.ct td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ct th[scope=row]{font:500 11px "JetBrains Mono",monospace;text-transform:uppercase;opacity:.65;white-space:nowrap;width:1%}
+.ct thead th{font:500 20px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em}.ct thead a{display:inline-block;margin-top:6px;font:500 13px "Inter Tight",sans-serif;color:#B9ABFF;text-decoration:none}
+.ct .k2{display:flex;flex-wrap:wrap;gap:4px}.ct .k2 span{border-radius:6px;padding:4px 8px;font:500 11px "JetBrains Mono",monospace;text-transform:uppercase;background:rgba(255,255,255,.1)}.ct .k2 span.ok{background:rgba(90,59,255,.35)}
+.ct b.best::after{content:" ★";color:#FFC861}
+.nw{font:700 10px Onest,sans-serif;text-transform:uppercase;letter-spacing:.04em;background:#fff;color:#050505;border-radius:99px;padding:3px 7px}
+.recent{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 20px;font-size:15px}.recent:empty{display:none}.recent a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding:6px 0}.recent a:hover{border-color:#fff}
+.np{font-size:13px;opacity:.75;margin-top:6px;font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.item .nt{grid-column:1/-1}.nt textarea{width:100%;min-height:70px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:12px;color:#fff;font:500 15px/1.45 "Inter Tight",sans-serif;padding:10px 12px;outline:0;resize:vertical}.nt textarea:focus{border-color:#5A3BFF}.nt small{display:block;opacity:.55;margin-top:6px}
+@media(max-width:640px){.item{grid-template-columns:44px minmax(0,1fr)}.act{grid-column:1/-1;flex-wrap:nowrap;gap:6px}.act .sc{display:none}.act .btn{padding:8px 12px;font-size:13px;min-height:40px}.act .btn.pri{margin-left:auto}.av,.pk{width:44px;height:44px}}
+/* Ангилал: Шалгах / Ярилцлага / Татгалзсан */
+.stgw{margin:-6px 0 18px;max-width:100%;overflow-x:auto}.stgw:empty{display:none}
+.stgw .seg2 button{white-space:nowrap}.stgw .seg2 small{opacity:.55;margin-left:5px;font:500 11px "JetBrains Mono",monospace}
+.sm{position:relative;display:inline-block;margin-top:8px}
+.stg{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:5px 11px 5px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;font:500 12.5px "Inter Tight",sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+.stg:hover,.stg[aria-expanded="true"]{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.09)}
+.stg i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);flex:none}.stg .cv{opacity:.55;font-size:10px;transition:transform .2s}.stg[aria-expanded="true"] .cv{transform:rotate(180deg)}
+.dot-chk i,.mi .dot-chk{background:#FFC861}.dot-int i,.mi .dot-int{background:#7B63FF}.dot-no i,.mi .dot-no{background:#E5322D}
+.mnu{position:absolute;left:0;top:calc(100% + 6px);z-index:20;min-width:220px;padding:6px;border-radius:14px;background:rgba(22,22,26,.96);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 50px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transform-origin:top left;animation:mnuIn .18s cubic-bezier(.22,1,.36,1)}
+@keyframes mnuIn{from{opacity:0;transform:translateY(-4px) scale(.97)}}
+.mnu .mh{font:500 10px "JetBrains Mono",monospace;text-transform:uppercase;opacity:.5;padding:6px 10px 4px}
+.mi{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:8px 10px;border:0;border-radius:9px;background:none;color:#fff;font:500 14px "Inter Tight",sans-serif;text-align:left;cursor:pointer}
+.mi:hover,.mi:focus-visible{background:rgba(255,255,255,.08);outline:0}
+.mi>span:first-child{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3);flex:none}.mi small{margin-left:auto;opacity:.5;font-size:12px}
+.mi[aria-checked="true"]::after{content:"✓";margin-left:auto;color:#B9ABFF}.mi[aria-checked="true"] small{display:none}
+.mnu hr{border:0;border-top:1px solid rgba(255,255,255,.1);margin:5px 4px}
+.item.rej{opacity:.55}.item.rej:hover,.item.rej:focus-within{opacity:1}
+@media (prefers-reduced-motion:reduce){.mnu{animation:none}}
+.act .btn.gh{border-color:transparent!important;background:none!important;box-shadow:none!important;opacity:.8}.act .btn.gh:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}.act .btn.ic{width:44px;min-width:44px;height:44px;min-height:44px;border-radius:50%;padding:0!important;display:inline-grid;place-items:center;position:relative}.act .btn.ic.has::after{content:"";position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:#9B87FF}
+</style>
+<link rel="stylesheet" href="modern.css">
+</head>
+<body>
+<a class="logo" href="index.html"><img src="logo.png" alt="UFE Tech — нүүр"></a>
+<a class="talk" href="login.html" data-logout>Гарах</a>
+<main class="wrap">
+ <div class="top"><div><span class="mono" style="opacity:.6">Ажил олгогч · Жишээ Tech</span><h1>Самбар</h1></div><a class="btn pri" href="archive.html">Оюутан хайх →</a></div>
+ <div class="stats" id="stats"></div>
+ <div class="recent" id="recent"></div>
+ <div class="tabrow"><div class="chips" id="tabs"></div><div class="tools2" id="tools2"></div></div>
+ <div class="stgw" id="stgW"></div>
+ <div class="list" id="list" aria-live="polite"></div>
+</main>
+<div class="cbar" id="cbar" hidden><span id="cN"></span><button class="btn pri" id="cGo" type="button">Харьцуулах</button></div>
+<dialog id="cmpD" aria-labelledby="cmpT"><span class="mono" style="opacity:.6">Хадгалсан оюутнууд</span><h2 id="cmpT">Харьцуулалт</h2><div class="ctw" id="ctw"></div><div class="da"><button class="btn" type="button" id="cmpX">Хаах</button></div></dialog>
+<nav class="dock"><a href="archive.html">Архив</a><a href="projects.html">Төслүүд</a><a href="employer.html" aria-current="page">Самбар</a></nav>
+<span class="tag mono">Жишээ өгөгдөл · урилга бодитоор илгээгдэхгүй</span>
+<script src="data.js"></script>
+<script>
+(function(){
+var ld=UFE.ld,sv=UFE.sv;
+var saved=ld('ufe-saved',UFE.SAVED0.slice());
+var N=ld('ufe-notes',{});
+/* Ангилал — хадгалсан оюутныг шат шатаар ялгана (зөвхөн энэ төхөөрөмжид) */
+var ST=ld('ufe-stage',{}),stg='all',STG={chk:'Шалгах',int:'Ярилцлага',no:'Татгалзсан'},SH={chk:'Портфолиог нь үзэж байна',int:'Ярилцлагад урих',no:'Одоохондоо тохирохгүй'};
+function stOf(n){return STG[ST[n]]?ST[n]:''}
+/* Сүүлд үзсэн оюутнууд — портфолио хуудас руу шууд буцах */
+var RC=ld('ufe-recent',[]).filter(function(n){return UFE.idx(n)>=0});
+document.getElementById('recent').innerHTML=RC.length?'<span class="mono" style="opacity:.6">Сүүлд үзсэн</span>'+RC.map(function(n){return'<a href="student.html#'+UFE.idx(n)+'">'+n+'</a>'}).join(''):'';
+var sent=ld('ufe-sent',UFE.SENT0.slice());
+var cur='saved',tabs=document.getElementById('tabs'),list=document.getElementById('list'),FRESH=[],cmp=false,pick=[];
+/* Илгээсэн таб нээгдэхэд шинэ хариуг "Шинэ" гэж тэмдэглээд, үзсэнд тооцно */
+function seeReplies(){FRESH=UFE.newReplies();UFE.markReplies();var d=document.querySelector('.dock a[href="employer.html"] .bdg');if(d)d.remove()}
+[['saved','Хадгалсан'],['sent','Илгээсэн урилга']].forEach(function(t){var b=document.createElement('button');b.dataset.k=t[0];b.dataset.l=t[1];b.onclick=function(){cur=t[0];if(cur==='sent'){seeReplies();cmp=false;pick=[]}render()};tabs.appendChild(b)});
+function ini(n){return n.split(' ').map(function(w){return w[0]}).join('')}
+var SL={wait:['Хүлээгдэж буй',''],ok:['Хүлээж авсан','ok'],no:['Татгалзсан','no']};
+function render(){shut();sv('ufe-saved',saved);sv('ufe-sent',sent);
+ document.getElementById('stats').innerHTML='<div><b>'+saved.length+'</b><span class="mono">Хадгалсан</span></div><div><b>'+sent.length+'</b><span class="mono">Илгээсэн</span></div><div><b>'+sent.filter(function(x){return x.s==='ok'}).length+'</b><span class="mono">Хүлээж авсан</span></div>';
+ [].forEach.call(tabs.children,function(b){b.textContent=b.dataset.l+' · '+(b.dataset.k==='saved'?saved.length:sent.length);var nr=b.dataset.k==='sent'&&cur!=='sent'?UFE.newReplies().length:0;if(nr)b.insertAdjacentHTML('beforeend','<span class="bdg" aria-label="'+nr+' шинэ хариу">'+nr+'</span>');b.setAttribute('aria-pressed',b.dataset.k===cur)});
+ var t2=document.getElementById('tools2');t2.innerHTML=cur==='saved'&&saved.length>1?'<button class="btn" type="button" id="cmpB" aria-pressed="'+cmp+'">'+(cmp?'Болих':'Харьцуулах')+'</button>'+(cmp?'<span class="mono">2–3 оюутан сонгоно уу</span>':''):'';
+ var cb=document.getElementById('cmpB');if(cb)cb.onclick=function(){cmp=!cmp;pick=[];render()};
+ var bar=document.getElementById('cbar');bar.hidden=!(cmp&&cur==='saved');document.getElementById('cN').textContent='Сонгосон: '+pick.length+' / 3';document.getElementById('cGo').disabled=pick.length<2;
+ var sw=document.getElementById('stgW'),hadF=sw.contains(document.activeElement);sw.innerHTML='';
+ if(cur==='saved'&&saved.length){var cnt=function(k){return saved.filter(function(x){return k==='all'||(k==='none'?!stOf(x[0]):stOf(x[0])===k)}).length};
+  var it=[['all','Бүгд'],['chk','Шалгах'],['int','Ярилцлага'],['no','Татгалзсан']];if(cnt('none')&&cnt('none')<saved.length)it.splice(1,0,['none','Ангилаагүй']);
+  if(!it.some(function(x){return x[0]===stg}))stg='all';
+  var sg=document.createElement('div');sg.setAttribute('aria-label','Ангиллаар шүүх');sw.appendChild(sg);
+  UFE_seg(sg,it.map(function(x){return[x[0],x[1]+'<small>'+cnt(x[0])+'</small>']}),stg,function(v){stg=v;render();var b=document.querySelector('#stgW button[aria-checked="true"]');if(b)b.focus()});
+  if(hadF){var fb=sw.querySelector('button[aria-checked="true"]');if(fb)fb.focus()}}
+ list.innerHTML='';
+ if(cur==='saved'){if(!saved.length)list.innerHTML='<div class="empty">Хадгалсан оюутан алга. <a href="archive.html">Архиваас хайх →</a></div>';
+  var shown=0;saved.forEach(function(x,i){var sk=stOf(x[0]);if(stg!=='all'&&(stg==='none'?sk:sk!==stg))return;shown++;var el=document.createElement('div');el.className='item'+(sk==='no'?' rej':'');
+   el.innerHTML=(cmp?'<label class="pk"><input type="checkbox" data-n="'+x[0]+'"'+(pick.indexOf(x[0])>=0?' checked':'')+(pick.length>=3&&pick.indexOf(x[0])<0?' disabled':'')+' aria-label="'+x[0]+' — харьцуулахаар сонгох"></label>':'<div class="av">'+ini(x[0])+'</div>')+'<div><h3>'+x[0]+'</h3><p>'+x[1]+' · '+x[2]+'</p>'+(N[x[0]]?'<p class="np">✎ '+UFE.esc(N[x[0]])+'</p>':'')+'<div class="sm"><button type="button" class="stg'+(sk?' dot-'+sk:'')+'" aria-haspopup="menu" aria-expanded="false" aria-label="'+x[0]+' — ангилал: '+(sk?STG[sk]:'ангилаагүй')+'"><i aria-hidden="true"></i>'+(sk?STG[sk]:'Ангилах')+'<span class="cv" aria-hidden="true">▾</span></button></div></div><div class="act"><span class="sc">'+UFE.projectsOf(x[0]).length+' төсөл</span><a class="btn gh" href="student.html#'+UFE.idx(x[0])+'">Портфолио ↗</a><button class="btn ic'+(N[x[0]]?' has':'')+'" data-a="note" aria-expanded="false" aria-label="Тэмдэглэл" title="Тэмдэглэл">✎</button><button class="btn ic" data-a="rm" aria-label="'+x[0]+'-г хасах" title="Хасах">✕</button><button class="btn pri" data-a="inv">Урих</button></div>'+
+   '<div class="nt" hidden><textarea maxlength="300" aria-label="'+x[0]+' — тэмдэглэл" placeholder="Яагаад сонирхсон, ярилцлагад юу асуух вэ…"></textarea><small class="mono">Зөвхөн танд харагдана · автоматаар хадгалагдана</small></div>';
+   var nb=el.querySelector('[data-a=note]'),nt=el.querySelector('.nt'),ta=nt.querySelector('textarea'),nto;ta.value=N[x[0]]||'';
+   nb.onclick=function(){if(nt.hidden){nt.hidden=false;nb.setAttribute('aria-expanded','true');ta.focus()}else render()};
+   ta.oninput=function(){clearTimeout(nto);nto=setTimeout(function(){var v=ta.value.trim();if(v)N[x[0]]=v;else delete N[x[0]];sv('ufe-notes',N)},300)};
+   el.querySelector('[data-a=rm]').onclick=function(){el.classList.add('out');setTimeout(function(){var gone=saved.splice(i,1)[0];render();UFE_toast(gone[0]+' хасагдлаа',function(){saved.splice(Math.min(i,saved.length),0,gone);render()})},380)};
+   el.querySelector('[data-a=inv]').onclick=function(){UFE.inviteDialog(x,function(id){sent=ld('ufe-sent',UFE.SENT0.slice());cur='sent';seeReplies();render();UFE_toast(x[0]+'-д урилга илгээгдлээ',function(){UFE.uninvite(id);sent=ld('ufe-sent',[]);render()})})};
+   el.querySelector('.stg').onclick=function(){menu(this,x[0])};
+   var ck=el.querySelector('.pk input');if(ck)ck.onchange=function(){if(ck.checked){if(pick.length<3)pick.push(x[0])}else pick=pick.filter(function(n){return n!==x[0]});render();var again=list.querySelector('.pk input[data-n="'+x[0]+'"]');if(again)again.focus()};
+   list.appendChild(el)});
+  if(saved.length&&!shown)list.innerHTML='<div class="empty">“'+(STG[stg]||'Ангилаагүй')+'” ангилалд оюутан алга.</div>'}
+ else{if(!sent.length)list.innerHTML='<div class="empty">Илгээсэн урилга алга.</div>';
+  sent.slice().reverse().forEach(function(x){var el=document.createElement('div');el.className='item';var s=SL[x.s];
+   el.innerHTML='<div class="av">'+ini(x.n)+'</div><div><h3>'+UFE.esc(x.r)+'</h3><p>'+x.n+' · '+UFE.esc(x.d)+'</p></div><div class="act">'+(FRESH.indexOf(x.id)>=0?'<span class="nw">Шинэ</span>':'')+'<span class="st '+s[1]+'">'+s[0]+'</span>'+(x.s==='wait'?'<button class="btn" data-a="cx">Цуцлах</button>':'')+'</div>';
+   var cx=el.querySelector('[data-a=cx]');if(cx)cx.onclick=function(){var k=sent.indexOf(x);sent.splice(k,1);render();UFE_toast(x.n+'-д илгээсэн урилга цуцлагдлаа',function(){sent.splice(k,0,x);render()})};list.appendChild(el)})}}
+/* Ангиллын цэс: товч дээр дарж нээнэ, сумаар шилжиж, Esc-ээр хаана */
+var openM=null;
+function shut(back){if(!openM)return;var m=openM;openM=null;m.b.setAttribute('aria-expanded','false');m.el.remove();document.removeEventListener('pointerdown',m.out,true);if(back)m.b.focus()}
+function menu(b,n){if(openM&&openM.b===b){shut(true);return}shut();var cur0=stOf(n),el=document.createElement('div');el.className='mnu';el.setAttribute('role','menu');el.setAttribute('aria-label',n+' — ангилах');
+ el.innerHTML='<div class="mh" aria-hidden="true">Шат руу зөөх</div>'+Object.keys(STG).map(function(k){return'<button type="button" class="mi" role="menuitemradio" aria-checked="'+(cur0===k)+'" data-k="'+k+'"><span class="dot-'+k+'" aria-hidden="true"></span>'+STG[k]+'<small>'+SH[k]+'</small></button>'}).join('')+
+  (cur0?'<hr><button type="button" class="mi" role="menuitem" data-k=""><span aria-hidden="true"></span>Ангиллаас гаргах</button>':'');
+ b.parentNode.appendChild(el);b.setAttribute('aria-expanded','true');
+ var r=el.getBoundingClientRect();if(r.right>innerWidth-8){el.style.left='auto';el.style.right='0'}if(r.bottom>innerHeight-90){el.style.top='auto';el.style.bottom='calc(100% + 6px)'}
+ var its=[].slice.call(el.querySelectorAll('.mi')),out=function(e){if(!el.contains(e.target)&&e.target!==b&&!b.contains(e.target))shut()};
+ openM={b:b,el:el,out:out};document.addEventListener('pointerdown',out,true);
+ (its.filter(function(x){return x.getAttribute('aria-checked')==='true'})[0]||its[0]).focus();
+ el.addEventListener('keydown',function(e){var i=its.indexOf(document.activeElement),j=-1;if(e.key==='ArrowDown')j=(i+1)%its.length;else if(e.key==='ArrowUp')j=(i-1+its.length)%its.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=its.length-1;else if(e.key==='Escape'||e.key==='Tab'){if(e.key==='Escape')e.preventDefault();shut(e.key==='Escape');return}
+  if(j>=0){e.preventDefault();its[j].focus()}});
+ el.addEventListener('click',function(e){var it=e.target.closest('.mi');if(!it)return;var k=it.dataset.k,was=stOf(n);shut();if(k===was){focusStg(n);return}
+  if(k)ST[n]=k;else delete ST[n];sv('ufe-stage',ST);render();focusStg(n);
+  UFE_toast(n+(k?' → '+STG[k]:' ангиллаас гарлаа'),function(){if(was)ST[n]=was;else delete ST[n];sv('ufe-stage',ST);render()})})}
+function focusStg(n){var b=[].filter.call(list.querySelectorAll('.stg'),function(x){return x.getAttribute('aria-label').indexOf(n+' —')===0})[0];if(b)b.focus();else{var f=document.querySelector('#stgW button[aria-checked="true"]');if(f)f.focus()}}
+/* Харьцуулалт: 2–3 оюутныг нэг хүснэгтэд */
+function cmpTable(){var R=pick.map(function(n){var s=UFE.S[UFE.idx(n)],E=UFE.evidence(s);return{s:s,E:E,n:n}});
+ var vE=R.map(function(r){return r.E.got/r.E.total}),vP=R.map(function(r){return r.E.projects.length}),maxE=Math.max.apply(null,vE),maxP=Math.max.apply(null,vP),
+  difE=Math.min.apply(null,vE)<maxE,difP=Math.min.apply(null,vP)<maxP; /* бүгд тэнцүү бол ★ тавихгүй */
+ function row(label,f){return'<tr><th scope="row">'+label+'</th>'+R.map(function(r){return'<td>'+f(r)+'</td>'}).join('')+'</tr>'}
+ return'<table class="ct"><thead><tr><td></td>'+R.map(function(r){return'<th scope="col">'+r.n+'<br><a href="student.html#'+UFE.idx(r.n)+'">Портфолио →</a></th>'}).join('')+'</tr></thead><tbody>'+
+  row('Чиглэл · курс',function(r){return r.s[1]+' · '+r.s[2]})+
+  row('Хайж буй ажил',function(r){return UFE.esc(UFE.want(r.n))||'—'})+
+  row('Ур чадвар',function(r){return'<div class="k2">'+r.s[3].map(function(k){var ok=r.E.map[k].length;return'<span'+(ok?' class="ok"':'')+'>'+(ok?'✓ ':'')+UFE.esc(k)+'</span>'}).join('')+'</div>'})+
+  row('Төслөөр нотлогдсон',function(r){var v=r.E.got/r.E.total;return'<b'+(difE&&v===maxE?' class="best"':'')+'>'+r.E.got+' / '+r.E.total+'</b>'})+
+  row('Төсөл',function(r){return'<b'+(difP&&r.E.projects.length===maxP?' class="best"':'')+'>'+r.E.projects.length+'</b> · '+r.E.projects.map(function(p){return p[0]}).join(', ')})+
+  row('Миний тэмдэглэл',function(r){return UFE.esc(N[r.n]||'—')})+
+  '</tbody></table><p class="mono" style="opacity:.6;margin-top:10px">★ хамгийн өндөр · ✓ төслөөр нотлогдсон ур чадвар</p>'}
+var cmpD=document.getElementById('cmpD');
+document.getElementById('cGo').onclick=function(){document.getElementById('ctw').innerHTML=cmpTable();cmpD.showModal()};
+document.getElementById('cmpX').onclick=function(){cmpD.close()};
+render();
+})();
+</script>
+</body>
+</html>

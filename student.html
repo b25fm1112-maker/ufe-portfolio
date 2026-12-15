@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UFE Portfolio — Оюутны портфолио</title>
+<meta name="claude:search" content="UFE Portfolio-ийн оюутны бие даасан портфолио хуудас. Том үсгээр оюутны нэр, чиглэл, курс, товч танилцуулга, ур чадвар, хийсэн төслүүд зурагтайгаа, ур чадвар бүр аль төслөөр нотлогдсон нь, төстэй оюутнууд харагдана. Ажил олгогч хадгалж, ярилцлагад урина; оюутан өөрийн хуудсаа ажил олгогчийн нүдээр харна.">
+<meta name="description" content="UFE Tech оюутны портфолио — танилцуулга, ур чадвар, төслүүд (жишээ).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800;900&family=Inter+Tight:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<script src="transition.js"></script>
+<script src="modern.js" defer></script>
+<style>
+body{overflow:auto}
+.wrap{max-width:1080px;margin:0 auto;padding:13vh 5vw 150px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;opacity:.6;text-decoration:none;font-size:14px;margin-bottom:14px;transition:opacity .2s}.back:hover{opacity:1}
+.top{display:flex;align-items:center;gap:14px}
+.av{width:56px;height:56px;border-radius:50%;background:#320AFA;display:grid;place-items:center;font:800 18px Onest,sans-serif;flex:none}
+.wrap h1{font-size:clamp(52px,8vw,112px);margin:18px 0 16px}
+.lead{font-size:clamp(17px,1.7vw,22px);line-height:1.45;max-width:640px;opacity:.85;margin:0 0 22px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 40px;margin:0 0 24px}.facts b{display:block;font:500 34px/1 "Inter Tight",sans-serif;letter-spacing:-.03em}.facts b small{font-size:16px;opacity:.5}.facts span{display:block;margin-top:6px;opacity:.6}
+.sk{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:26px}.sk span{background:rgba(255,255,255,.1);border-radius:6px;padding:7px 11px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:13px;opacity:.7;line-height:1.5}.note a{color:#fff}
+.own{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;border:1px solid rgba(90,59,255,.5);background:rgba(50,10,250,.12);border-radius:16px;padding:14px 16px;font-size:14px}
+.jobs{display:grid;gap:10px}.jb{display:flex;gap:16px;align-items:flex-start;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px;background:#0E0E10}.jb .sc{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:700 17px Onest,sans-serif;background:rgba(90,59,255,.3)}.jb h3{font:500 18px "Inter Tight",sans-serif;margin:2px 0 4px}.jb p{margin:0;font-size:14px;opacity:.7;line-height:1.45}.jb .ms{opacity:.9;color:#FFC861;margin-top:4px}
+.own .mono{opacity:.75}.pub{display:inline-flex;align-items:center;gap:10px;min-height:40px;border:0;background:none;color:#fff;font:500 14px "Inter Tight",sans-serif;cursor:pointer;padding:0}.pub .sw{position:relative;width:40px;height:24px;border-radius:12px;background:rgba(255,255,255,.2);transition:background .25s}.pub .sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .25s}.pub[aria-checked="true"] .sw{background:#320AFA}.pub[aria-checked="true"] .sw::after{transform:translateX(16px)}.own .btn{margin-left:auto}
+.ai{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(90,59,255,.14);border-radius:14px;padding:14px 16px;margin-top:12px;font-size:14px}.ai b{font:500 20px "Inter Tight",sans-serif}
+.sec{margin-top:80px;border-top:1px solid rgba(255,255,255,.12);padding-top:22px}
+.sec h2{font:500 clamp(28px,3.2vw,42px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:10px 0 26px}
+.pjs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.c{display:block;color:#fff;text-decoration:none;background:#0E0E10;border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden;transition:border-color .25s}
+.c:hover{border-color:rgba(255,255,255,.4)}
+.pj .im{position:relative;aspect-ratio:16/10;overflow:hidden;background:#151517}
+.pj img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}.pj:hover img{transform:scale(1.04)}
+.pj .im span{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);padding:3px 6px;border-radius:4px}
+.pj .tx{padding:16px 18px 18px}
+.pj h3{font:500 23px/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:6px 0 8px}
+.pj p{font-size:14px;line-height:1.5;opacity:.75}
+.pj .tm{margin-top:14px;opacity:.6}
+.pjs.one{grid-template-columns:1fr}.pjs.one .pj{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.pjs.one .im{aspect-ratio:auto;min-height:280px}.pjs.one .tx{padding:26px 28px;align-self:center}.pjs.one h3{font-size:32px}
+.ev .row{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:center;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.ev b{font:500 19px "Inter Tight",sans-serif}
+.ev .ok a{color:#fff;text-decoration:none}.ev .ok a:hover{color:#B9ABFF}
+.ev .no{opacity:.65;font-size:14px}
+.ev i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;margin-right:10px;vertical-align:-4px;font:800 11px Onest,sans-serif;background:rgba(90,59,255,.25);color:#B9ABFF}
+.ev .no i{background:none;border:1.5px dashed rgba(255,255,255,.45);color:transparent}
+.ev .sum{margin-top:14px}
+.sim{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.st{display:flex;gap:14px;align-items:center;padding:16px}
+.st i{width:46px;height:46px;border-radius:50%;background:#320AFA;display:grid;place-items:center;font:800 15px Onest,sans-serif;font-style:normal;flex:none}
+.st b{display:block;font:500 19px "Inter Tight",sans-serif}.st small{display:block;font-size:13px;opacity:.65;margin-top:2px}
+.edit{display:grid;gap:12px;max-width:640px;margin:0 0 26px}
+.edit textarea,.edit input{width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.3);color:#fff;font:500 19px/1.45 "Inter Tight",sans-serif;padding:8px 0;outline:0;resize:vertical}
+.edit textarea:focus,.edit input:focus{border-color:#5A3BFF}.edit .cnt{opacity:.6;text-align:right}.edit .err{color:#FF8A85;font-size:13px}
+.edit .sk{margin:0}.top{flex-wrap:wrap}.want{padding:6px 12px;border-radius:99px;border:1px solid rgba(90,59,255,.7);background:rgba(50,10,250,.18);font-size:13px;white-space:nowrap}.edit .sk span{display:inline-flex;align-items:center;gap:8px}
+.edit .sk button{width:24px;height:24px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:14px;cursor:pointer}
+.nb{margin-top:18px;max-width:640px}.nb summary{cursor:pointer;display:inline-flex;align-items:center;min-height:36px;font-size:14px;opacity:.85}.nb textarea{display:block;width:100%;min-height:80px;margin-top:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:12px;color:#fff;font:500 15px/1.45 "Inter Tight",sans-serif;padding:10px 12px;outline:0;resize:vertical}.nb textarea:focus{border-color:#5A3BFF}.nb small{display:block;opacity:.55;margin-top:6px}
+.lock{max-width:520px;font-size:18px;line-height:1.5;opacity:.8;margin-bottom:26px}
+@media(max-width:700px){.pjs.one .pj{grid-template-columns:1fr}.pjs.one .im{min-height:0;aspect-ratio:16/10}.facts{gap:12px 28px}.facts b{font-size:28px}.ev .row{grid-template-columns:1fr;gap:6px}.own .btn{margin-left:0}.sec{margin-top:60px}}
+</style>
+<link rel="stylesheet" href="modern.css">
+</head>
+<body>
+<a class="logo" href="index.html"><img src="logo.png" alt="UFE Tech — нүүр"></a>
+<a class="talk" href="login.html">Нэвтрэх</a>
+<main class="wrap" id="main" aria-live="polite"></main>
+<nav class="dock"><a href="archive.html">Архив</a><a href="projects.html">Төслүүд</a><a href="review.html">AI үнэлгээ</a><a href="invites.html">Урилга</a></nav>
+<span class="tag mono">Жишээ портфолио · бодит хүн биш</span>
+<script src="data.js"></script>
+<script>
+(function(){
+var S=UFE.S,P=UFE.P,ROLE=UFE.role(),SET=UFE.settings(),main=document.getElementById('main'),shown=-1,editing=false;
+function ini(n){return n.split(' ').map(function(w){return w[0]}).join('')}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ev(s){return UFE.evidence(s).got}
+/* #3 гэх мэт хаягаар оюутныг сонгоно; хаяггүй бол оюутан өөрийнхөө, бусад нь эхний жишээг харна */
+function pick(){var i=parseInt(location.hash.slice(1),10);return S[i]?i:Math.max(0,UFE.idx(UFE.ME))}
+function render(i){
+ var s=S[i],emp=ROLE==='employer',mine=ROLE==='student'&&s[0]===UFE.ME,h='<a class="back" href="archive.html"><span aria-hidden="true">←</span> Архив</a>';
+ document.title='UFE Portfolio — '+s[0];
+ if(!UFE.visibleTo(s,ROLE)){main.innerHTML=h+'<span class="mono" style="opacity:.6">Портфолио</span><h1>Нууцалсан</h1><p class="lock">Энэ оюутан портфолиогоо одоогоор ажил олгогчдод нээгээгүй байна.</p><a class="btn" href="archive.html">Бусад оюутныг үзэх →</a>';return}
+ var pj=P.filter(function(p){return p[4].some(function(m){return m[0]===s[0]})});
+ if(ROLE==='employer'){var RC=UFE.ld('ufe-recent',[]).filter(function(n){return n!==s[0]});RC.unshift(s[0]);UFE.sv('ufe-recent',RC.slice(0,6))}
+ h+='<div class="top"><div class="av" aria-hidden="true">'+ini(s[0])+'</div><span class="mono" style="opacity:.6">Портфолио · '+s[1]+' · '+s[2]+'</span>'+(UFE.want(s[0])?'<span class="want">Хайж буй: '+esc(UFE.want(s[0]))+'</span>':'')+'</div>'+
+  '<h1>'+esc(s[0])+'</h1>'+(mine&&editing?'<form class="edit" id="ef" novalidate><label class="mono" for="eA" style="opacity:.6">Товч танилцуулга</label><textarea id="eA" maxlength="140" rows="2">'+esc(s[6])+'</textarea><div class="cnt mono" id="eC" aria-live="polite"></div>'+
+  '<span class="mono" id="eWl" style="opacity:.6">Хайж буй ажил</span><div id="eW" aria-labelledby="eWl"></div>'+
+  '<label class="mono" for="eI" style="opacity:.6">Ур чадвар · 6 хүртэл</label><div class="sk mono" id="eS"></div><input id="eI" maxlength="24" placeholder="Нэмэх: бичээд Enter дарна" autocomplete="off"><p class="err" id="eE" hidden>Дор хаяж 1 ур чадвар үлдээнэ үү.</p>'+
+  '<div class="acts"><button class="btn pri" type="submit">Хадгалах</button><button class="btn" type="button" id="eX">Болих</button></div></form>':'<p class="lead">'+esc(s[6])+'</p>')+
+  '<div class="facts"><div><b>'+pj.length+'</b><span class="mono">Төсөл</span></div><div><b>'+ev(s)+'<small>/'+s[3].length+'</small></b><span class="mono">Төслөөр нотлогдсон ур чадвар</span></div><div><b>'+parseInt(s[2])+'<small>/4</small></b><span class="mono">Курс</span></div></div>'+
+  (mine&&editing?'':'<div class="sk mono">'+s[3].map(function(k){return'<span>'+esc(k)+'</span>'}).join('')+'</div>');
+ if(emp){var NT=UFE.ld('ufe-notes',{})[s[0]]||'';h+='<div class="acts"><button class="btn pri" id="inv">Ярилцлагад урих</button><button class="btn" id="save">'+(UFE.isSaved(s[0])?'Хадгалсан ✓':'Хадгалах')+'</button><span class="note" id="note"></span></div>'+
+  '<details class="nb"'+(NT?' open':'')+'><summary>Миний тэмдэглэл</summary><textarea id="nbT" maxlength="300" aria-label="'+esc(s[0])+' — тэмдэглэл" placeholder="Яагаад сонирхсон, ярилцлагад юу асуух вэ…">'+esc(NT)+'</textarea><small class="mono">Зөвхөн танд харагдана · Самбартай ижил</small></details>'}
+ else if(mine)h+='<div class="own"><span>Энэ бол таны портфолио. Ажил олгогч яг ингэж харна.</span><button type="button" class="pub" role="switch" id="pub" aria-checked="'+(SET.pPub!==false)+'"><span class="sw" aria-hidden="true"></span>Ажил олгогчдод харагдана</button><button class="btn" type="button" id="edit"'+(editing?' hidden':'')+'>Засах</button><a class="btn acc" href="upload.html">Төсөл нэмэх</a><a class="btn" href="review.html">AI үнэлгээ →</a></div>';
+ else if(!ROLE)h+='<div class="acts"><a class="btn pri" href="login.html">Ажил олгогчоор нэвтэрч урих</a></div>';
+ if(mine||(emp&&s[0]===UFE.ME&&SET.pScore===true))h+='<div class="ai"><span>AI үнэлгээ · '+(mine?(SET.pScore===true?'ажил олгогчид харагдана':'зөвхөн танд харагдана'):'оюутан нээлттэй болгосон')+'</span><b>'+s[4]+' / 100</b></div>';
+ /* Оюутны өөрийн портфолио сайт: UFE дотор ачаалж харуулна */
+ var SU=UFE.site(s[0]),EMB=document.documentElement.classList.contains('ufe-embed');
+ if(SU){var sh='';try{sh=new URL(SU).hostname.replace(/^www\./,'')}catch(_){}
+  h+='<section class="sec site"><span class="mono" style="opacity:.6">Өөрийн сайт · '+esc(sh)+'</span><h2>Портфолио сайт</h2><p class="note" style="margin:0 0 14px">'+(mine?'Таны оруулсан сайт. Ажил олгогч UFE-ээс гаралгүйгээр яг ингэж нээж үзнэ. ':'')+'Доорх мөр нь сайт ямар алхмаар ачаалж байгааг харуулна.</p>'+
+   (EMB?'<p><a class="btn" href="'+esc(SU)+'" target="_blank" rel="noopener noreferrer">'+esc(sh)+' нээх ↗</a></p>':'<div id="siteF"></div>')+(mine?'<p class="note"><a href="upload.html">Холбоосоо солих</a></p>':'')+'</section>'}
+ else if(mine)h+='<section class="sec site"><span class="mono" style="opacity:.6">Өөрийн сайт</span><h2>Портфолио сайтаа холбох уу?</h2><p class="note">Behance, GitHub Pages, Vercel гэх мэт сайт байвал холбоосоо оруулаарай. Ажил олгогч UFE дотроос шууд нээж үзнэ.</p><p><a class="btn" href="upload.html">Холбоос нэмэх</a></p></section>';
+ /* Төслүүд */
+ h+='<section class="sec"><span class="mono" style="opacity:.6">01 · Төслүүд · '+pj.length+'</span><h2>Хийсэн ажил</h2><div class="pjs'+(pj.length===1?' one':'')+'">'+pj.map(function(p){var pi=P.indexOf(p);
+  return'<a class="c pj" href="projects.html" data-proj="'+esc(p[0])+'"><div class="im"><img src="'+UFE.pimg(pi)+'" alt="" loading="lazy"><span class="mono">'+(UFE.mine(pi)?'Өөрийн төсөл':'Жишээ зураг · Unsplash')+'</span></div><div class="tx"><span class="mono" style="opacity:.6">'+p[1]+' · '+p[3].join(', ')+'</span><h3>'+esc(p[0])+'</h3><p>'+esc(p[2])+'</p><div class="tm mono">Баг: '+p[4].map(function(m){return m[0]}).join(', ')+'</div></div></a>'}).join('')+'</div></section>';
+ /* Ур чадвар бүр аль төслөөр нотлогдсон */
+ var E=UFE.evidence(s),got=E.got,rows=s[3].map(function(k){var hit=E.map[k].map(function(n){return P.filter(function(p){return p[0]===n})[0]});
+  return'<div class="row"><b>'+esc(k)+'</b>'+(hit.length?'<span class="ok"><i aria-hidden="true">✓</i>'+hit.map(function(p){return'<a href="projects.html" data-proj="'+esc(p[0])+'">'+esc(p[0])+' →</a>'}).join(', ')+'</span>':'<span class="no"><i aria-hidden="true">✓</i>'+(mine?'Төсөлд хараахан тусгаагүй. Нэг жишээ нэмбэл итгэл төрнө.':'Төсөлд хараахан тусгагдаагүй')+'</span>')+'</div>'}).join('');
+ h+='<section class="sec ev"><span class="mono" style="opacity:.6">02 · Ур чадвар</span><h2>Төслөөр нотлогдсон уу</h2>'+rows+'<p class="note sum">'+s[3].length+' ур чадвараас '+got+' нь төслөөр нотлогдсон.</p></section>';
+ /* Зөвхөн өөртөө: ур чадварт тохирох ажлын байр (санал болголт) */
+ if(mine){var J=UFE.jobsFor(s).filter(function(m,k){return k===0||m.score>=25}).slice(0,3);h+='<section class="sec"><span class="mono" style="opacity:.6">Зөвхөн танд · Санал болголт</span><h2>Танд тохирох ажил</h2><div class="jobs">'+J.map(function(m){return'<div class="jb"><b class="sc">'+m.score+'</b><div><h3>'+esc(m.job.t)+'</h3><p>'+esc(m.why.slice(0,2).join(' · '))+'</p>'+(m.miss.length?'<p class="ms">Нэмбэл илүү тохирно: '+esc(m.miss.slice(0,3).join(', '))+'</p>':'')+'</div></div>'}).join('')+'</div><p class="note">Ажил олгогч эдгээр ур чадвараар хайхад таны портфолио дээр гарна. Дутуу ур чадвараа <a href="upload.html">төслөөр нотолбол</a> оноо өснө. Ажлын байрууд жишээ.</p></section>'}
+ /* Төстэй оюутнууд: ижил чиглэл, ижил ур чадвараар */
+ var sim=S.map(function(x,j){return{x:x,j:j,sc:(x[1]===s[1]?2:0)+x[3].filter(function(k){return s[3].indexOf(k)>=0}).length}})
+  .filter(function(o){return o.j!==i&&o.sc>0&&UFE.visibleTo(o.x,ROLE)}).sort(function(a,b){return b.sc-a.sc||a.j-b.j}).slice(0,3);
+ if(sim.length)h+='<section class="sec"><span class="mono" style="opacity:.6">03 · Төстэй оюутнууд</span><h2>Мөн үзэх</h2><div class="sim">'+sim.map(function(o){return'<a class="c st" href="student.html#'+o.j+'"><i aria-hidden="true">'+ini(o.x[0])+'</i><div><b>'+esc(o.x[0])+'</b><small>'+o.x[1]+' · '+o.x[2]+'</small></div></a>'}).join('')+'</div></section>';
+ main.innerHTML=h;
+ if(SU&&!EMB&&window.UFE_siteFrame)UFE_siteFrame(document.getElementById('siteF'),SU,{h:'min(70vh,640px)'});
+ if(emp){var note=document.getElementById('note');
+  UFE.wire(document.getElementById('save'),document.getElementById('inv'),function(){return s},note)();
+  var nbT=document.getElementById('nbT'),nbo;nbT.oninput=function(){clearTimeout(nbo);nbo=setTimeout(function(){var N=UFE.ld('ufe-notes',{}),v=nbT.value.trim();if(v)N[s[0]]=v;else delete N[s[0]];UFE.sv('ufe-notes',N)},300)}}
+ if(mine&&!editing){document.getElementById('pub').onclick=function(){var on=SET.pPub===false;setPub(on);render(i);document.getElementById('pub').focus();UFE_toast(on?'Портфолио ажил олгогчдод харагдана':'Портфолиог ажил олгогчдоос нууллаа',function(){setPub(!on);render(i)})}}
+ if(mine&&!editing)document.getElementById('edit').onclick=function(){editing=true;render(i);document.getElementById('eA').focus()};
+ if(mine&&editing)editForm(s,i);
+}
+/* Өөрийн портфолиог засах: танилцуулга (140 тэмдэгт), ур чадвар (6 хүртэл) — энэ хөтөч дээр хадгалагдана */
+function editForm(s,i){var sgW=UFE_seg(document.getElementById('eW'),[['','Сонгоогүй'],['Дадлага','Дадлага'],['Хагас цагийн ажил','Хагас цаг'],['Бүтэн цагийн ажил','Бүтэн цаг']],UFE.want(s[0]),null),sk=s[3].slice(),eA=document.getElementById('eA'),eS=document.getElementById('eS'),eI=document.getElementById('eI'),eC=document.getElementById('eC'),eE=document.getElementById('eE');
+ function chips(){eS.innerHTML=sk.map(function(k,j){return'<span>'+esc(k)+'<button type="button" data-j="'+j+'" aria-label="'+esc(k)+' хасах">×</button></span>'}).join('');eI.disabled=sk.length>=6;eI.placeholder=sk.length>=6?'6 ур чадвар болсон':'Нэмэх: бичээд Enter дарна'}
+ function cnt(){eC.textContent=eA.value.length+' / 140'}
+ eS.onclick=function(e){var b=e.target.closest('button[data-j]');if(b){sk.splice(+b.dataset.j,1);chips();eI.focus()}};
+ eI.onkeydown=function(e){if(e.key!=='Enter')return;e.preventDefault();var v=eI.value.trim();if(v&&sk.length<6&&sk.map(function(x){return x.toLowerCase()}).indexOf(v.toLowerCase())<0){sk.push(v);chips();eE.hidden=true}eI.value=''};
+ eA.oninput=cnt;chips();cnt();
+ document.getElementById('eX').onclick=function(){editing=false;render(i)};
+ document.getElementById('ef').onsubmit=function(e){e.preventDefault();if(!sk.length){eE.hidden=false;eI.focus();return}
+  var before={about:s[6],skills:s[3].slice()},prev=UFE.ld('ufe-me',null);s[6]=eA.value.trim()||before.about;s[3]=sk;UFE.sv('ufe-me',{about:s[6],skills:sk,want:sgW.get()});editing=false;render(i);
+  if(window.UFE_toast)UFE_toast('Портфолио шинэчлэгдлээ',function(){s[6]=before.about;s[3]=before.skills;UFE.sv('ufe-me',prev);render(i)})}}
+/* Нууцлал: аккаунтын цэсний "Портфолио ажил олгогчдод харагдах" тохиргоотой нэг */
+function setPub(on){SET=UFE.settings();SET.pPub=on;UFE.sv('ufe-set',SET)}
+/* Төсөл рүү ороход тухайн төслийг урдаа гаргаж нээнэ */
+main.addEventListener('click',function(e){var a=e.target.closest('a[data-proj]');if(a)try{sessionStorage.setItem('ufe-proj',a.dataset.proj)}catch(_){}},true);
+try{if(sessionStorage.getItem('ufe-edit')){sessionStorage.removeItem('ufe-edit');if(ROLE==='student')editing=true}}catch(_){}
+function show(){var i=pick();if(i===shown)return;var again=shown>=0;shown=i;render(i);if(again){document.body.scrollTop=0;scrollTo(0,0)}var eA=document.getElementById('eA');if(eA)eA.focus()}
+show();addEventListener('hashchange',show);
+})();
+</script>
+</body>
+</html>

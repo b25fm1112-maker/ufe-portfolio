@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UFE Portfolio — Нэвтрэх</title>
+<meta name="claude:search" content="UFE Portfolio-ийн нэвтрэх хуудас. Оюутан эсвэл ажил олгогч гэсэн хоёр сонголттой шилжүүлэгч, и-мэйл, нууц үгийн талбартай карт. Прототип тул талбарыг бөглөхгүйгээр шууд нэвтэрч, оюутан AI үнэлгээ рүү, ажил олгогч самбар руу орно.">
+<meta name="description" content="UFE Portfolio-д оюутан эсвэл ажил олгогчоор нэвтрэх (прототип).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800;900&family=Inter+Tight:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<script src="transition.js"></script>
+<script src="modern.js" defer></script>
+<style>
+.box{position:fixed;inset:0;display:grid;place-items:center;padding:20px;z-index:3}
+.card{width:min(400px,100%)}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;margin-bottom:28px}
+.seg button{position:relative;z-index:1;border:0;background:none;color:#fff;padding:11px;border-radius:99px;font:500 15px "Inter Tight",sans-serif;cursor:pointer;transition:color .3s}
+.seg button[aria-pressed="true"]{color:#050505}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:99px;background:#fff;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.seg.r i{transform:translateX(100%)}
+.f{display:block;margin-bottom:16px}
+.f span{display:block;margin-bottom:8px;opacity:.6}
+.f input{width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.3);color:#fff;font:500 18px "Inter Tight",sans-serif;padding:10px 0;outline:0;transition:border-color .25s}
+.f input:focus{border-color:#5A3BFF}
+.sub{display:block;width:100%;text-align:center;margin-top:14px}
+.hint{font-size:13px;opacity:.5;margin-top:14px;line-height:1.5}
+.rolehint{font-size:14px;line-height:1.5;opacity:.8;margin:2px 0 18px;min-height:42px}
+</style>
+<link rel="stylesheet" href="modern.css">
+</head>
+<body>
+<a class="logo" href="index.html"><img src="logo.png" alt="UFE Tech — нүүр"></a>
+<div class="box"><form class="card" id="f" novalidate>
+ <span class="mono" style="opacity:.6">Нэвтрэх</span>
+ <h1>Тавтай морил</h1>
+ <div class="seg" id="seg"><i></i><button type="button" aria-pressed="true" data-r="s">Оюутан</button><button type="button" aria-pressed="false" data-r="e">Ажил олгогч</button></div>
+ <label class="f"><span class="mono" id="eL">Сургуулийн и-мэйл</span><input id="em" type="email" autocomplete="off" placeholder="b25xx0000@ufe.edu.mn"></label>
+ <label class="f"><span class="mono">Нууц үг</span><input id="pw" type="password" autocomplete="off" placeholder="••••••••"></label>
+ <a class="btn pri sub" id="go" href="review.html">Нэвтрэх</a>
+ <p class="rolehint" id="rh">Оюутан: CV-гээ AI-аар үнэлүүлж, портфолиогоо засаж, урилга хүлээн авна.</p>
+ <p class="hint">Одоохондоо бөглөх шаардлагагүй, шууд «Нэвтрэх» дарна уу. Мэдээлэл хаашаа ч илгээгдэхгүй.</p>
+</form></div>
+<script>
+(function(){
+var seg=document.getElementById('seg'),em=document.getElementById('em'),go=document.getElementById('go');
+seg.querySelectorAll('button').forEach(function(b){b.onclick=function(){var e=b.dataset.r==='e';seg.classList.toggle('r',e);seg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+ document.getElementById('eL').textContent=e?'Байгууллагын и-мэйл':'Сургуулийн и-мэйл';document.getElementById('rh').textContent=e?'Ажил олгогч: оюутан хайж, хадгалж, ярилцлагад урина.':'Оюутан: CV-гээ AI-аар үнэлүүлж, портфолиогоо засаж, урилга хүлээн авна.';em.placeholder=e?'hr@company.mn':'b25xx0000@ufe.edu.mn';go.href=e?'employer.html':'review.html'}});
+go.addEventListener('click',function(){document.getElementById('pw').value='';try{localStorage.setItem('ufe-role',go.href.indexOf('employer')>=0?'employer':'student')}catch(e){}},true);
+document.getElementById('f').onsubmit=function(e){e.preventDefault();go.click()};
+if(location.hash==='#employer')seg.querySelector('[data-r=e]').click();
+})();
+</script>
+</body>
+</html>

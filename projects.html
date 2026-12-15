@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UFE Portfolio — Төслүүд</title>
+<meta name="claude:search" content="UFE Portfolio-ийн оюутны төслүүд. Онцлох төслийг 3D хазайдаг том картаар, бусад төслийг хөдөлгөөнт картын сүлжээгээр харуулна. Нэр, шошго, гишүүнээр хайж, чиглэлээр шүүж, карт дээр дарахад төслийн дэлгэрэнгүй, багийн гишүүд, төстэй төслүүд гарна.">
+<meta name="description" content="UFE Tech оюутнуудын хийсэн төслүүд — хайж, чиглэлээр шүүж, багийн гишүүдийн портфолио руу орно.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800;900&family=Inter+Tight:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<script src="transition.js"></script>
+<script src="modern.js" defer></script>
+<style>
+html,body{height:auto;min-height:100%}body{overflow-x:hidden;overflow-y:auto}
+.pw{max-width:1240px;margin:0 auto;padding:13vh 5vw 150px}
+.pw h1{margin:10px 0 12px}
+.lead{max-width:560px;font-size:16px;line-height:1.5;opacity:.65;margin:0 0 30px}
+/* Хэрэгслийн мөр: гүйлгэхэд дээр наалдана */
+.bar{position:relative;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:0;margin:0 0 26px}
+.q{flex:1 1 240px;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);transition:border-color .2s,background .2s}
+.q:focus-within{border-color:#7B63FF;background:rgba(255,255,255,.1)}
+.q svg{width:18px;height:18px;flex:none;fill:none;stroke:#fff;stroke-width:2;opacity:.6}
+.q input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:500 16px "Inter Tight",sans-serif}.q input::placeholder{color:rgba(255,255,255,.5)}
+.q input::-webkit-search-cancel-button{display:none}
+.q kbd{font:500 11px "JetBrains Mono",monospace;border:1px solid rgba(255,255,255,.25);border-radius:5px;padding:2px 6px;opacity:.55}.q:focus-within kbd{display:none}@media(hover:none){.q kbd{display:none}}
+.q .clr{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;font-size:16px;line-height:1}
+.bar .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.bar .chips::-webkit-scrollbar{display:none}
+.chips button{white-space:nowrap}.chips .cn{opacity:.55;font-size:12px;margin-left:3px}
+.cnt{margin-left:auto;opacity:.55}
+/* Онцлох төсөл: 3D хазайдаг том карт */
+.feat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:center;margin:0 0 56px}
+.fstage{perspective:1100px}
+.fcard{position:relative;display:block;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#0E0E10;color:#fff;text-decoration:none;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .4s;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.1)}
+.fcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translate3d(var(--px,0),var(--py,0),0) scale(1.1);transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .4s}
+.fcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.82));pointer-events:none}
+.fcard .gl{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.18),transparent 60%);opacity:0;transition:opacity .3s}
+.fcard:hover .gl{opacity:1}
+.fcard .ov{position:absolute;left:24px;right:24px;bottom:22px;z-index:3;transform:translateZ(40px)}
+.fcard .ov .mono{opacity:.8}.fcard .ov b{display:block;font:500 clamp(24px,3vw,40px)/1.02 "Inter Tight",sans-serif;letter-spacing:-.03em;margin-top:6px}
+.fcard .bd{position:absolute;left:20px;top:18px;z-index:3;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:6px 10px;border-radius:99px}
+.finfo .mono{opacity:.6}.finfo h2{font:500 clamp(30px,3.6vw,52px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:10px 0 14px}
+.finfo p{font-size:16px;line-height:1.55;opacity:.7;margin:0 0 18px;max-width:440px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{background:rgba(255,255,255,.09);border-radius:6px;padding:6px 10px}
+.fteam{display:flex;align-items:center;gap:10px;margin:20px 0 22px;font-size:14px;opacity:.85}
+.avs{display:inline-flex}.avs i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:800 11px Onest,sans-serif;font-style:normal;color:#fff;background:#4A2DFF;border:2px solid #050505}.avs i+i{margin-left:-9px}.avs i:nth-child(2){background:#2E2E3A}.avs i:nth-child(3){background:#1F6F5A}
+.fnav{display:flex;align-items:center;gap:10px}
+.fnav .dots{display:flex;gap:6px}.fnav .dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.fnav .dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:width .3s,background .3s,border-radius .3s}
+.fnav .dots button[aria-current="true"]::before{width:22px;border-radius:4px;background:#fff}
+/* Төслийн картууд */
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 16px}.sh h2{font:500 26px "Inter Tight",sans-serif;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;perspective:1400px}
+.prj{position:relative;display:flex;flex-direction:column;min-height:100%;border-radius:18px;overflow:hidden;background:#0E0E10;border:1px solid rgba(255,255,255,.09);color:#fff;text-decoration:none;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .35s,opacity .5s,translate .6s cubic-bezier(.22,1,.36,1)}
+.prj:hover,.prj:focus-visible{border-color:rgba(255,255,255,.3);box-shadow:0 26px 60px rgba(0,0,0,.55)}
+.prj .cv{position:relative;aspect-ratio:16/10;overflow:hidden;background:#17171C}
+.prj .cv img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04) translate3d(var(--px,0),var(--py,0),0);transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.prj:hover .cv img{transform:scale(1.1) translate3d(var(--px,0),var(--py,0),0)}
+.prj .gl{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(300px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.14),transparent 60%);opacity:0;transition:opacity .3s}
+.prj:hover .gl{opacity:1}
+/* Хүрээ хулганы дагуу гэрэлтэнэ */
+.prj::after,.fcard .gl::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--gx,50%) var(--gy,0%),#fff,rgba(185,171,255,.6) 40%,transparent 72%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.prj:hover::after,.fcard:hover .gl::after{opacity:1}.fcard .gl{border-radius:inherit}
+.prj .dir{position:absolute;left:12px;top:12px;z-index:1;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:5px 9px;border-radius:99px}
+.prj .bd2{flex:1;display:flex;flex-direction:column;padding:16px 16px 14px}
+.prj h3{font:500 20px/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.prj p{font-size:14px;line-height:1.45;opacity:.62;margin:0 0 14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prj .ft{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.prj .ft .avs i{width:28px;height:28px;font-size:10px;border-color:#0E0E10}
+.prj .ft .mono{opacity:.55;text-align:right}
+.prj mark,.lr mark{background:rgba(123,99,255,.45);color:#fff;border-radius:3px}
+html.rvjs .prj.rv{opacity:0;translate:0 26px}
+/* Жагсаалт */
+.plist{border-top:1px solid rgba(255,255,255,.12)}
+.plist .lr{grid-template-columns:96px minmax(180px,1.2fr) 1.2fr auto 18px;text-decoration:none}.plist .lr img{width:96px;height:60px;object-fit:cover;border-radius:8px;display:block}.plist .tm{opacity:.7}.plist .pt{opacity:.55;white-space:nowrap}
+.none{text-align:center;padding:70px 20px;border:1px dashed rgba(255,255,255,.18);border-radius:18px}
+.none b{display:block;font:500 22px "Inter Tight",sans-serif;margin-bottom:8px}.none p{opacity:.6;margin:0 0 18px;font-size:14px}
+/* Дэлгэрэнгүй самбар */
+#panel{position:fixed;right:0;top:0;bottom:0;width:min(500px,100vw);z-index:12;background:#0E0E10;border-left:1px solid rgba(255,255,255,.1);padding:24px 28px 40px;transform:translateX(100%);transition:transform .5s cubic-bezier(.2,.8,.2,1);overflow:auto;overscroll-behavior:contain}
+#panel.on{transform:none}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px}
+.ph .nv{display:flex;align-items:center;gap:6px}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:none;color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center;transition:background .2s}.ib:hover{background:rgba(255,255,255,.1)}
+.ph .mono{opacity:.6;min-width:56px;text-align:center}
+#pC{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;margin:0 0 20px;background:#17171C}
+#pC img{width:100%;height:100%;object-fit:cover;display:block;animation:pIn .5s cubic-bezier(.22,1,.36,1)}@keyframes pIn{from{opacity:0;transform:scale(1.06)}}
+#pC .mono{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);padding:3px 7px;border-radius:5px}
+#panel h2{font:500 32px/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:8px 0 12px}
+#panel .dsc{font-size:15px;line-height:1.55;opacity:.78;margin:0 0 18px}
+.blk{border-top:1px solid rgba(255,255,255,.1);padding-top:16px;margin-top:22px}.blk>.mono{opacity:.6;display:block;margin-bottom:8px}
+.team a{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;padding:10px 8px;margin:0 -8px;border-radius:12px;font-size:15px;transition:background .2s}.team a:hover{background:rgba(255,255,255,.06)}
+.team a i{flex:none;width:38px;height:38px;border-radius:50%;background:#4A2DFF;display:grid;place-items:center;font:800 12px Onest,sans-serif;font-style:normal}
+.team a small{display:block;opacity:.55;font-size:12px;margin-top:2px}.team a span{margin-left:auto;opacity:.6;font-size:13px;white-space:nowrap}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sim a{display:block;color:#fff;text-decoration:none;border-radius:12px;overflow:hidden;background:#17171C;border:1px solid rgba(255,255,255,.08);transition:border-color .2s}.sim a:hover{border-color:rgba(255,255,255,.3)}
+.sim img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}.sim b{display:block;font:500 14px/1.25 "Inter Tight",sans-serif;padding:9px 10px 10px}
+.pa{display:flex;gap:8px;margin-top:24px}.pa .btn{flex:1;text-align:center}
+@media(max-width:980px){.feat{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:700px){
+ .pw{padding:84px 18px 130px}.lead{font-size:15px;margin-bottom:20px}
+ .bar{margin-bottom:20px}.q{flex-basis:100%}.cnt{display:none}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .feat{margin-bottom:40px}.fcard .ov{left:16px;right:16px;bottom:14px}.finfo p{font-size:15px}
+ .plist .lr{grid-template-columns:72px 1fr}.plist .lr img{width:72px;height:48px}.plist .tm,.plist .pt,.plist .ar{display:none}
+ #panel{padding-top:40px}
+}
+@media(prefers-reduced-motion:reduce){.prj,.fcard,.fcard img,.prj .cv img{transition:none}html.rvjs .prj.rv{opacity:1;translate:none}#pC img{animation:none}}
+</style>
+<link rel="stylesheet" href="modern.css">
+</head>
+<body>
+<a class="skip" href="#grid">Төслүүд рүү алгасах</a>
+<a class="logo" href="index.html"><img src="logo.png" alt="UFE Tech — нүүр"></a>
+<a class="talk" href="login.html">Нэвтрэх</a>
+<main class="pw">
+ <span class="mono" style="opacity:.6">Төслүүд</span>
+ <h1>Оюутнуудын төслүүд</h1>
+ <p class="lead">Оюутнуудын хийсэн жишээ төслүүд. Карт дээр дарж дэлгэрэнгүйг нь үзээд, багийн гишүүдийн портфолио руу орно.</p>
+
+ <section class="feat" aria-labelledby="fT">
+  <div class="fstage"><a class="fcard" id="fCard" href="#"><span class="bd mono">Онцлох</span><img id="fImg" alt=""><span class="gl"></span><span class="ov"><span class="mono" id="fDir"></span><b id="fName"></b></span></a></div>
+  <div class="finfo">
+   <span class="mono">Онцлох төсөл</span>
+   <h2 id="fT"></h2>
+   <p id="fD"></p>
+   <div class="tags mono" id="fG"></div>
+   <div class="fteam"><span class="avs" id="fAv"></span><span id="fTm"></span></div>
+   <div class="fnav"><a class="btn pri" id="fOpen" href="#">Дэлгэрэнгүй үзэх</a><div class="dots" id="fDots" role="group" aria-label="Онцлох төсөл сонгох"></div></div>
+  </div>
+ </section>
+
+ <div class="bar" role="search">
+  <label class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="vh">Төсөл хайх</span><input id="q" type="search" placeholder="Төсөл, шошго, гишүүн…" autocomplete="off"><button type="button" class="clr" id="clr" aria-label="Хайлт цэвэрлэх" hidden>×</button><kbd aria-hidden="true">/</kbd></label>
+  <div class="chips" id="chips" role="group" aria-label="Чиглэлээр шүүх"></div>
+  <div class="vw" role="group" aria-label="Харагдац"><button type="button" data-v="g" aria-pressed="true">Карт</button><button type="button" data-v="l" aria-pressed="false">Жагсаалт</button></div>
+  <span class="cnt mono" id="cnt" aria-live="polite"></span>
+ </div>
+
+ <div class="sh"><h2 id="gT">Бүх төсөл</h2></div>
+ <div class="grid" id="grid" aria-labelledby="gT"></div>
+ <div class="plist" id="plist" aria-label="Төслүүдийн жагсаалт" hidden></div>
+ <div class="none" id="none" hidden><b>Тохирох төсөл олдсонгүй</b><p>Өөр үгээр хайж эсвэл шүүлтүүрээ цэвэрлээд үзээрэй.</p><button type="button" class="btn" id="reset">Бүгдийг харах</button></div>
+</main>
+<aside id="panel" aria-hidden="true" aria-labelledby="pT" role="dialog" aria-modal="false">
+ <div class="ph"><span class="mono" id="pK" style="opacity:.6"></span><div class="nv"><button type="button" class="ib" id="pPrev" aria-label="Өмнөх төсөл">‹</button><span class="mono" id="pN"></span><button type="button" class="ib" id="pNext" aria-label="Дараагийн төсөл">›</button><button type="button" class="ib x" id="x" aria-label="Хаах">×</button></div></div>
+ <div id="pC"></div>
+ <h2 id="pT"></h2><p class="dsc" id="pD"></p>
+ <div class="tags mono" id="pG"></div>
+ <div class="blk team"><span class="mono">Баг</span><div id="pTeam"></div></div>
+ <div class="blk"><span class="mono">Төстэй төслүүд</span><div class="sim" id="pSim"></div></div>
+ <div class="pa"><button type="button" class="btn" id="pCopy">Холбоос хуулах</button><a class="btn pri" id="pMem" href="#">Гишүүний портфолио</a></div>
+</aside>
+<nav class="dock"><a href="archive.html">Архив</a><a href="projects.html" aria-current="page">Төслүүд</a><a href="review.html">AI үнэлгээ</a><a href="invites.html">Урилга</a></nav>
+<span class="tag mono">Жишээ төслүүд · зураг AI-аар үүсгэсэн</span>
+<script src="data.js"></script>
+<script>
+(function(){
+var P=UFE.P,N=P.length,esc=UFE.esc,$=function(id){return document.getElementById(id)};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function img(i){return UFE.pimg(i)}
+function ini(n){return n.split(' ').map(function(w){return w[0]}).join('')}
+function avs(p){return p[4].slice(0,3).map(function(m){return'<i>'+esc(ini(m[0]))+'</i>'}).join('')}
+function names(p){return p[4].map(function(m){return m[0]}).join(', ')}
+/* Тодруулга: хайсан үгийг шар биш, брэнд өнгөөр тэмдэглэнэ */
+function hl(t,q){t=esc(t);if(!q)return t;q.split(/\s+/).filter(Boolean).forEach(function(w){var re=new RegExp('('+esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');t=t.replace(re,'<mark>$1</mark>')});return t}
+
+/* ---------- Онцлох төсөл ---------- */
+var FEAT=[0,7,4],fi=0,fcard=$('fCard');
+FEAT.forEach(function(k,j){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(j+1)+'-р онцлох төсөл: '+P[k][0]);b.onclick=function(){showF(j)};$('fDots').appendChild(b)});
+function showF(j){fi=j;var k=FEAT[j],p=P[k];var im=$('fImg');im.style.opacity=0;setTimeout(function(){im.src=img(k);im.alt=p[0]+' — жишээ зураг';im.style.opacity=1},reduce?0:180);
+ $('fDir').textContent=p[1];$('fName').textContent=p[0];$('fT').textContent=p[0];$('fD').textContent=p[2];
+ $('fG').innerHTML=p[3].map(function(t){return'<span>'+esc(t)+'</span>'}).join('');$('fAv').innerHTML=avs(p);$('fTm').textContent=names(p);
+ fcard.href=$('fOpen').href='#p-'+(k+1);fcard.setAttribute('aria-label',p[0]+' — дэлгэрэнгүй');
+ [].forEach.call($('fDots').children,function(b,x){b.setAttribute('aria-current',x===j)})}
+showF(0);
+[fcard,$('fOpen')].forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(FEAT[fi])})});
+
+/* 3D хазайлт: хулганы байрлалаар карт хазайж, гэрэл тусна (зөвхөн хулганатай, хөдөлгөөн багасгаагүй үед) */
+function tilt(el,max){if(!fine||reduce)return;
+ el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  el.style.transform='rotateX('+((.5-y)*max).toFixed(2)+'deg) rotateY('+((x-.5)*max).toFixed(2)+'deg) translateZ(0)';
+  el.style.setProperty('--gx',(x*100).toFixed(1)+'%');el.style.setProperty('--gy',(y*100).toFixed(1)+'%');
+  el.style.setProperty('--px',((.5-x)*14).toFixed(1)+'px');el.style.setProperty('--py',((.5-y)*10).toFixed(1)+'px')});
+ el.addEventListener('pointerleave',function(){el.style.transform='';el.style.setProperty('--px','0px');el.style.setProperty('--py','0px')})}
+tilt(fcard,9);
+
+/* ---------- Шүүлтүүр, хайлт ---------- */
+var F=["Бүгд","UI/UX","Програм","Өгөгдөл","Дизайн","AI","Маркетинг"],cur="Бүгд",q=$('q'),chips=$('chips');
+F.forEach(function(f){var n=f==="Бүгд"?N:P.filter(function(p){return p[1]===f}).length;if(!n)return;var b=document.createElement('button');b.type='button';b.dataset.f=f;b.innerHTML=esc(f)+'<span class="cn">'+n+'</span>';b.setAttribute('aria-pressed',f===cur);
+ b.onclick=function(){cur=f;[].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',c===b)});render()};chips.appendChild(b)});
+function hay(p){return(p[0]+' '+p[1]+' '+p[2]+' '+p[3].join(' ')+' '+names(p)).toLowerCase()}
+function match(p,t){if(cur!=="Бүгд"&&p[1]!==cur)return false;if(!t)return true;var h=hay(p);return t.toLowerCase().split(/\s+/).every(function(w){return h.indexOf(w)>=0})}
+var tmr;q.addEventListener('input',function(){$('clr').hidden=!q.value;clearTimeout(tmr);tmr=setTimeout(render,120)});
+$('clr').onclick=function(){q.value='';$('clr').hidden=true;render();q.focus()};
+$('reset').onclick=function(){q.value='';$('clr').hidden=true;cur="Бүгд";[].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',c.dataset.f===cur)});render();q.focus()};
+addEventListener('keydown',function(e){var t=e.target,tg=t&&t.tagName;if(e.key==='/'&&!(tg==='INPUT'||tg==='TEXTAREA')&&!panel.classList.contains('on')){e.preventDefault();q.focus();q.scrollIntoView({block:'nearest'})}});
+
+var VIEW=UFE.ld('ufe-pview2','g'),grid=$('grid'),plist=$('plist'),io=null;
+if(window.IntersectionObserver&&!reduce){document.documentElement.classList.add('rvjs');io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('rv');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'})}
+function render(){var t=q.value.trim(),L=[];P.forEach(function(p,i){if(match(p,t))L.push(i)});
+ $('cnt').textContent=L.length+' / '+N+' төсөл';$('gT').textContent=cur==="Бүгд"?(t?'Хайлтын илэрц':'Бүх төсөл'):cur+' төслүүд';
+ $('none').hidden=L.length>0;
+ grid.innerHTML=L.map(function(i,n){var p=P[i];return'<a class="prj rv" href="#p-'+(i+1)+'" data-i="'+i+'" style="transition-delay:0s,0s,0s,'+Math.min(n%3*.07,.2)+'s,'+Math.min(n%3*.07,.2)+'s"><div class="cv"><img src="'+img(i)+'" alt="" loading="lazy" decoding="async"><span class="gl"></span><span class="dir mono">'+esc(p[1])+'</span></div><div class="bd2"><h3>'+hl(p[0],t)+'</h3><p>'+hl(p[2],t)+'</p><div class="ft"><span class="avs" aria-hidden="true">'+avs(p)+'</span><span class="mono">'+hl(p[3].slice(0,2).join(' · '),t)+'</span></div></div></a>'}).join('');
+ plist.innerHTML=L.map(function(i){var p=P[i];return'<a class="lr" href="#p-'+(i+1)+'" data-i="'+i+'"><img src="'+img(i)+'" alt="" loading="lazy"><span><b>'+hl(p[0],t)+'</b><small>'+esc(p[1])+'</small></span><span class="tm mono">'+hl(names(p),t)+'</span><span class="pt mono">'+esc(p[3].join(' · '))+'</span><span class="ar" aria-hidden="true">→</span></a>'}).join('');
+ [].forEach.call(grid.children,function(c){tilt(c,7);if(io)io.observe(c);else c.classList.remove('rv')});
+ grid.hidden=VIEW!=='g'||!L.length;plist.hidden=VIEW!=='l'||!L.length}
+function setView(v){VIEW=v;UFE.sv('ufe-pview2',v);[].forEach.call(document.querySelectorAll('.vw button'),function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});render()}
+[].forEach.call(document.querySelectorAll('.vw button'),function(b){b.onclick=function(){setView(b.dataset.v)}});
+[grid,plist].forEach(function(c){c.addEventListener('click',function(e){var a=e.target.closest('[data-i]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();open(+a.dataset.i)})});
+setView(VIEW);
+
+/* ---------- Дэлгэрэнгүй самбар ---------- */
+var panel=$('panel'),ci=-1,back=null;
+function visible(){var t=q.value.trim(),L=[];P.forEach(function(p,i){if(match(p,t))L.push(i)});return L.length?L:P.map(function(_,i){return i})}
+function similar(i){var p=P[i];return P.map(function(x,j){var s=(x[1]===p[1]?2:0)+x[3].filter(function(t){return p[3].indexOf(t)>=0}).length+(x[4].some(function(m){return p[4].some(function(n){return n[0]===m[0]})})?1:0);return[j,s]}).filter(function(o){return o[0]!==i&&o[1]>0}).sort(function(a,b){return b[1]-a[1]}).slice(0,2)}
+function open(i){if(!panel.classList.contains('on'))back=document.activeElement;ci=i;var p=P[i];
+ $('pK').textContent=p[1];$('pN').textContent=('0'+(i+1)).slice(-2)+' / '+N;
+ $('pC').innerHTML='<img src="'+img(i)+'" alt="'+esc(p[0])+(UFE.mine(i)?' — хавтас зураг"><span class="mono">Таны төсөл</span>':' — жишээ зураг"><span class="mono">Жишээ зураг · Unsplash</span>');
+ $('pT').textContent=p[0];$('pD').textContent=p[2];$('pG').innerHTML=p[3].map(function(t){return'<span>'+esc(t)+'</span>'}).join('');
+ $('pTeam').innerHTML=p[4].map(function(m){var x=UFE.idx(m[0]),s=UFE.S[x];return'<a href="student.html#'+x+'"><i>'+esc(ini(m[0]))+'</i><div>'+esc(m[0])+'<small>'+esc(m[1])+(s?' · '+esc(s[2]):'')+'</small></div><span>Портфолио →</span></a>'}).join('');
+ var sm=similar(i);$('pSim').innerHTML=sm.length?sm.map(function(o){var x=P[o[0]];return'<a href="#p-'+(o[0]+1)+'" data-i="'+o[0]+'"><img src="'+img(o[0])+'" alt="" loading="lazy"><b>'+esc(x[0])+'</b></a>'}).join(''):'<p style="opacity:.6;font-size:14px;margin:0">Төстэй төсөл одоогоор алга.</p>';
+ $('pMem').href='student.html#'+UFE.idx(p[4][0][0]);$('pMem').textContent=p[4].length>1?'Багийн ахлагчийн портфолио':'Гишүүний портфолио';
+ try{history.replaceState(null,'','#p-'+(i+1))}catch(_){}
+ panel.scrollTop=0;
+ if(!panel.classList.contains('on')){panel.classList.add('on');panel.setAttribute('aria-hidden','false');setTimeout(function(){$('x').focus({preventScroll:true})},60)}}
+function close(){if(!panel.classList.contains('on'))return;panel.classList.remove('on');panel.setAttribute('aria-hidden','true');try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}if(back&&document.contains(back)&&back.focus)back.focus({preventScroll:true});back=null}
+function step(d){var L=visible(),k=L.indexOf(ci);open(L[((k<0?0:k+d)%L.length+L.length)%L.length])}
+$('x').onclick=close;$('pPrev').onclick=function(){step(-1)};$('pNext').onclick=function(){step(1)};
+$('pSim').addEventListener('click',function(e){var a=e.target.closest('[data-i]');if(a){e.preventDefault();open(+a.dataset.i)}});
+$('pCopy').onclick=function(){var u=location.href.split('#')[0]+'#p-'+(ci+1),done=function(){if(window.UFE_toast)UFE_toast('Холбоос хуулагдлаа')};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){prompt('Холбоосыг хуулна уу:',u)});else prompt('Холбоосыг хуулна уу:',u)};
+addEventListener('keydown',function(e){if(!panel.classList.contains('on'))return;if(e.key==='Escape')close();var tg=e.target&&e.target.tagName;if(tg==='INPUT')return;if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+/* Гар утсанд хажуу тийш шудраж дараагийн төсөл */
+(function(){var x0=null,y0=0;$('pC').addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});$('pC').addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){if(window.UFE_tick)UFE_tick();step(dx<0?1:-1)}x0=null})})();
+if(window.UFE_sheet)UFE_sheet(panel,close);
+
+/* Холбоосоор (#p-3) эсвэл Архиваас ирсэн бол тэр төслийг нээнэ */
+function fromHash(){var m=/^#p-(\d+)$/.exec(location.hash);if(m){var i=+m[1]-1;if(i>=0&&i<N)open(i)}}
+try{var want=sessionStorage.getItem('ufe-proj');if(want){sessionStorage.removeItem('ufe-proj');var wi=P.findIndex(function(p){return p[0]===want});if(wi>=0)setTimeout(function(){open(wi)},300)}}catch(_){}
+if(location.hash)setTimeout(fromHash,300);addEventListener('hashchange',fromHash);
+})();
+</script>
+</body>
+</html>

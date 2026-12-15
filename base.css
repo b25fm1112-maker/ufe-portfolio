@@ -1,0 +1,86 @@
+/* UFE Portfolio — бүх хуудасны нийтлэг загвар (ганц эх сурвалж).
+   Хуудас бүр зөвхөн өөрийн онцгой загварыг <style>-д бичнэ. Хөдөлгөөн, шилжилт transition.js-д. */
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#050505;color:#fff;font-family:Onest,sans-serif}
+body{overflow:hidden}
+:focus-visible{outline:2px solid #9B87FF;outline-offset:3px}
+[hidden]{display:none!important}
+/* Орох хөдөлгөөн (баруунаас гулсах) гар утсанд хуудсыг өргөсгөхгүй */
+@media(max-width:1024px){main{overflow-x:hidden;overflow-x:clip}}
+/* Харагдац солих товч, жагсаалтын мөр — Архив, Төслүүд хуваалцана */
+.vw{display:inline-flex;padding:3px;border-radius:99px;background:rgba(255,255,255,.1)}
+.vw button{border:0;background:none;color:#fff;border-radius:99px;padding:8px 14px;min-height:36px;font:500 13px "Inter Tight",sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.vw button[aria-pressed="true"]{background:#fff;color:#050505}
+.lv{position:fixed;z-index:3;overflow:auto;scrollbar-width:none;border-top:1px solid rgba(255,255,255,.12)}.lv::-webkit-scrollbar{display:none}
+.lr{display:grid;gap:16px;align-items:center;width:100%;padding:14px 6px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;text-align:left;cursor:pointer;font:inherit;transition:background .2s}
+.lr:hover{background:rgba(255,255,255,.05)}.lr b{display:block;font:500 18px "Inter Tight",sans-serif}.lr small{display:block;font-size:13px;opacity:.65;margin-top:2px}
+/* Урих цонх (Архив, Портфолио, Самбар нэг ижил) */
+dialog{color-scheme:dark;margin:auto;width:min(440px,92vw);background:#0E0E10;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:28px}
+dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+dialog h2{font:500 28px/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:6px 0 20px}
+dialog .f{display:block;margin-bottom:14px}dialog .f span{display:block;margin-bottom:6px;opacity:.6}
+dialog .f input,dialog .f select,dialog .f textarea{width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.3);color:#fff;font:500 16px "Inter Tight",sans-serif;padding:8px 0;outline:0}
+dialog .f select option{background:#0E0E10}dialog .f textarea{resize:vertical;min-height:60px}
+dialog .f input:focus,dialog .f select:focus,dialog .f textarea:focus{border-color:#5A3BFF}
+dialog .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}dialog .da{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.bdg{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:7px;padding:0 5px;border-radius:9px;background:#fff;color:#050505;font:700 11px Onest,sans-serif;vertical-align:1px}
+/* iOS маягийн сегмент сонголт: гулсдаг "шил" заагч, чирж сонгоно (UFE_seg) */
+.seg2{position:relative;display:inline-flex;max-width:100%;padding:4px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow-x:auto;scrollbar-width:none}
+.seg2::-webkit-scrollbar{display:none}
+.seg2 .thumb{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:99px;background:linear-gradient(180deg,#fff,#ECECF1);box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 1px 0 #fff;transition:transform .55s cubic-bezier(.34,1.36,.64,1),width .55s cubic-bezier(.34,1.36,.64,1),scale .25s cubic-bezier(.34,1.56,.64,1),opacity .2s;pointer-events:none}
+.seg2.press .thumb{scale:.95}.seg2.drag .thumb{transition:transform .16s cubic-bezier(.2,.8,.2,1),width .16s cubic-bezier(.2,.8,.2,1),scale .25s}
+.seg2 button{position:relative;z-index:1;flex:1 0 auto;border:0;background:none;color:#fff;font:500 14px "Inter Tight",sans-serif;padding:9px 16px;min-height:38px;border-radius:99px;cursor:pointer;white-space:nowrap;transition:color .3s}
+.seg2 button[aria-checked="true"]{color:#050505}.seg2 button:focus-visible{outline-offset:-3px}
+@media(max-width:420px){.seg2 button{padding:9px 12px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.seg2 .thumb{transition:none}}
+#ufe-toast{position:fixed;left:50%;top:14px;z-index:30;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 24px);background:#000;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:6px 6px 6px 16px;font:500 14px "Inter Tight",sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.6);opacity:0;transform:translate(-50%,-130%) scale(.6);pointer-events:none;transition:opacity .25s,transform .6s cubic-bezier(.34,1.45,.64,1)}
+#ufe-toast.on{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
+#ufe-toast span{padding:8px 0}#ufe-toast span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1FA34A;margin-right:10px;vertical-align:1px;box-shadow:0 0 10px #1FA34A}#ufe-toast button{border:0;border-radius:99px;background:#320AFA;color:#fff;font:inherit;padding:9px 16px;min-height:38px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#ufe-toast{transition:none}}
+.ttl{position:fixed;left:50%;top:26px;z-index:7;transform:translate(-50%,6px);max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 16px "Inter Tight",sans-serif;letter-spacing:-.01em;opacity:0;pointer-events:none;transition:opacity .3s,transform .45s cubic-bezier(.34,1.3,.64,1)}
+.ttl.on{opacity:1;transform:translate(-50%,0)}@media(max-width:400px){.ttl{max-width:34vw;font-size:15px}}
+.skip{position:fixed;left:16px;top:-64px;z-index:40;background:#fff;color:#050505;padding:11px 18px;border-radius:99px;font:500 14px "Inter Tight",sans-serif;text-decoration:none;transition:top .2s}.skip:focus{top:16px}
+/* Гар утсанд самбар доороос гарна (iPhone sheet): дээд бариулаас доош татаж хаана */
+#panel .grab{display:none;position:absolute;left:0;right:0;top:0;height:34px;touch-action:none;cursor:grab;z-index:3}
+#panel .grab::before{content:"";position:absolute;left:50%;top:12px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(255,255,255,.4)}
+.scrim{position:fixed;inset:0;z-index:11;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .35s}.scrim.on{opacity:1;pointer-events:auto}
+@media(max-width:700px){#panel{top:auto!important;left:0!important;right:0!important;width:100%!important;max-height:86vh;border-left:0!important;border-top:1px solid rgba(255,255,255,.14)!important;border-radius:24px 24px 0 0;padding:40px 22px 30px!important;transform:translateY(105%)!important;transition:transform .55s cubic-bezier(.32,1.25,.5,1)!important;z-index:12!important;box-shadow:0 -20px 60px rgba(0,0,0,.6)}
+ #panel.on{transform:none!important}#panel.drag{transition:none!important}#panel .grab{display:block}#panel .x{top:14px!important;right:14px!important}}
+@media(min-width:701px){.scrim{display:none}}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+.mono{font:500 11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.02em}
+
+/* Толгой: лого, нэвтрэх товч, дээд сүүдэр */
+.logo{position:fixed;left:24px;top:22px;z-index:6;height:38px}.logo img{height:100%;display:block}
+.talk{position:fixed;right:24px;top:20px;z-index:6;background:#320AFA;color:#fff;border-radius:99px;padding:13px 20px;font:500 15px "Inter Tight",sans-serif;text-decoration:none}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:90px;z-index:4;pointer-events:none;background:linear-gradient(#050505 55%,rgba(5,5,5,0))}
+
+/* Гарчиг, шүүлтүүрийн товчнууд */
+.head{position:fixed;left:5vw;top:13vh;z-index:4}
+h1{font:500 clamp(44px,5vw,72px)/.95 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:10px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:36px;min-width:44px;border:1px solid rgba(255,255,255,.2);background:none;color:#fff;border-radius:99px;padding:8px 14px;font:500 13px "Inter Tight",sans-serif;cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .15s}
+.chips button:hover{border-color:rgba(255,255,255,.5)}.chips button:active{transform:scale(.95)}
+.chips button[aria-pressed="true"]{background:#fff;color:#050505;border-color:#fff}
+
+/* Товчнууд */
+.btn{display:inline-block;border-radius:99px;padding:12px 20px;font:500 15px "Inter Tight",sans-serif;cursor:pointer;text-decoration:none;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;transition:background .25s,color .25s,transform .15s}
+.btn:active{transform:scale(.96)}.btn.pri{background:#fff;color:#050505;border-color:#fff}.btn.acc{background:#320AFA;border-color:#320AFA}
+
+/* Доод цэс — бүх хуудсанд нэг ижил */
+.dock{position:fixed;left:50%;right:auto;top:auto;bottom:22px;transform:translateX(-50%);z-index:6;display:flex;gap:4px;padding:5px;margin:0;border-radius:99px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.dock a{color:#fff;text-decoration:none;white-space:nowrap;font:500 14px "Inter Tight",sans-serif;padding:10px 18px;border-radius:99px;transition:transform .18s cubic-bezier(.2,.8,.2,1),background .25s,color .25s}
+.dock a:hover{background:rgba(255,255,255,.18)}.dock .ic{display:none}.dock a[aria-current]{background:#320AFA}
+
+/* "Жишээ" шошго — контраст 4.5:1-ээс дээш */
+.tag{position:fixed;right:24px;bottom:28px;z-index:5;color:rgba(255,255,255,.62);background:rgba(5,5,5,.72);padding:6px 10px;border-radius:99px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:none}
+
+@media(max-width:700px){
+  .dock{left:10px;right:10px;bottom:10px;transform:none;justify-content:space-around;border-radius:26px;padding:6px}
+  .dock a{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1 1 0;min-width:0;padding:7px 2px 6px;font-size:11px;border-radius:20px;white-space:nowrap}
+  .dock .ic{display:block;width:22px;height:22px}.dock .bdg{position:absolute;top:3px;left:calc(50% + 6px);margin:0}
+  .head{top:84px}
+  .tag{display:none}
+}

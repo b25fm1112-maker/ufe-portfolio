@@ -1,0 +1,76 @@
+/* ===== Микро хөдөлгөөн: товч, маягт, ачаалал (бүх хуудсанд, micro.js-тэй хамт) ===== */
+
+/* 2 · Тоо үсэрч гарах */
+.ufe-num{display:inline-flex!important;overflow:hidden;vertical-align:bottom;margin:0!important;opacity:1!important;font:inherit!important}
+.ufe-num>span{display:inline-block!important;margin:0!important;opacity:1!important;font:inherit!important;color:inherit!important;animation:ufeNum .6s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes ufeNum{from{transform:translateY(70%);opacity:0;filter:blur(4px)}}
+
+/* 3 · Бичиг солигдох */
+.ufe-swap{animation:ufeSwap .38s cubic-bezier(.22,1,.36,1)}
+@keyframes ufeSwap{from{opacity:0;transform:translateY(6px);filter:blur(5px)}}
+
+/* 6 · Дүрс солигдох */
+.ufe-icon{animation:ufeIcon .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes ufeIcon{from{opacity:0;transform:scale(.4) rotate(-45deg)}}
+
+/* 18 · Хадгалах од: цохилт + цацрал */
+.ufe-like{position:relative;animation:ufeLike .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes ufeLike{30%{transform:scale(1.28)}}
+.ufe-spark{position:fixed;z-index:9999;width:6px;height:6px;border-radius:50%;pointer-events:none}
+
+/* 8 · Аватар бүлэг: хулгана очиход дэлгэрнэ */
+.avs i,.av3 i{transition:margin .35s cubic-bezier(.22,1,.36,1),transform .35s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover){
+ .avs:hover i+i,a:hover .avs i+i,.prj:hover .avs i+i,.fteam:hover .avs i+i{margin-left:3px}
+ .av3:hover i+i,.stats li:hover .av3 i+i{margin-left:3px}
+ .avs:hover i:hover,.av3:hover i:hover{transform:translateY(-3px)}
+}
+
+/* 9 · Картын овоо: төслийн жижиг зургууд давхарлаж, хулгана очиход дэлгэрнэ */
+.th img{transition:transform .4s cubic-bezier(.22,1,.36,1),margin .4s cubic-bezier(.22,1,.36,1);box-shadow:-4px 4px 12px rgba(0,0,0,.45)}
+.th img+img{margin-left:-38px}
+.th img:nth-child(1){transform:rotate(-4deg)}.th img:nth-child(2){transform:rotate(2deg)}.th img:nth-child(3){transform:rotate(6deg)}
+@media(hover:hover){.stu:hover .th img+img{margin-left:4px}.stu:hover .th img{transform:none}}
+@media(hover:none){.th img+img{margin-left:4px}.th img{transform:none!important}}
+
+/* 10 · Алдааны сэгсрэлт */
+.ufe-shake{animation:ufeShake .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes ufeShake{15%,55%{transform:translateX(-7px)}35%,75%{transform:translateX(6px)}90%{transform:translateX(-2px)}}
+
+/* 11 · Хайлт цэвэрлэхэд бичиг уусах */
+.ufe-ghost{position:fixed;z-index:50;pointer-events:none;white-space:pre;overflow:hidden;animation:ufeGhost .45s ease-out forwards}
+@keyframes ufeGhost{to{opacity:0;filter:blur(8px);letter-spacing:.35em;transform:translateY(-4px)}}
+
+/* 13 · Гарчиг үг үгээр гарах */
+.ufe-w{display:inline-block;animation:ufeWord .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes ufeWord{from{opacity:0;transform:translateY(.35em);filter:blur(8px)}}
+
+/* 14 · Ачааллын бичиг гялалзах */
+.ufe-shim{background:linear-gradient(100deg,currentColor 35%,#fff 50%,currentColor 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ufeShim 1.4s linear infinite}
+.btn.pri.ufe-shim,.btn.ufe-shim{-webkit-text-fill-color:currentColor;background:inherit;animation:none;opacity:.75}
+@keyframes ufeShim{from{background-position:125% 0}to{background-position:-125% 0}}
+
+/* 16 · Цэс товчноос хувирч нээгдэх */
+.mnu{animation:ufeMorph .34s cubic-bezier(.22,1,.36,1)!important}
+@keyframes ufeMorph{from{clip-path:inset(0 calc(100% - 120px) calc(100% - 34px) 0 round 17px);opacity:.4}to{clip-path:inset(0 0 0 0 round 14px);opacity:1}}
+.mnu .mi{animation:ufeSwap .3s .08s cubic-bezier(.22,1,.36,1) both}
+.mnu .mi:nth-of-type(2){animation-delay:.12s}.mnu .mi:nth-of-type(3){animation-delay:.16s}.mnu .mi:nth-of-type(4){animation-delay:.2s}
+
+/* 19 · "→" сум хулгана очиход урагш гулсана */
+.ufe-ar{display:inline-block;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+@media(hover:hover){a:hover>.ufe-ar,button:hover>.ufe-ar,a:hover .ufe-ar{transform:translateX(4px)}a:hover>.ufe-ar.ne,a:hover .ufe-ar.ne{transform:translate(3px,-3px)}}
+
+/* 20 · Чагтлах тэмдэг зурагдах */
+.todo input:checked::after{content:""!important;width:12px;height:7px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:translateY(-2px) rotate(-45deg);animation:ufeChk .3s cubic-bezier(.65,0,.35,1)}
+@keyframes ufeChk{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.todo input:checked{animation:ufeLike .4s cubic-bezier(.34,1.56,.64,1)}
+.todo input+span{transition:opacity .3s}
+
+/* 4 · Конфетти */
+.ufe-cf{position:fixed;z-index:9999;pointer-events:none;width:8px;height:12px;border-radius:2px}
+
+@media(prefers-reduced-motion:reduce){
+ .ufe-num>span,.ufe-swap,.ufe-icon,.ufe-like,.ufe-shake,.ufe-w,.mnu,.mnu .mi,.todo input:checked,.todo input:checked::after{animation:none!important}
+ .ufe-shim{animation:none;-webkit-text-fill-color:currentColor;background:none}
+ .avs i,.av3 i,.th img,.ufe-ar{transition:none}
+}

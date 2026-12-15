@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UFE Portfolio — Суралцаж буй оюутнууд</title>
+<meta name="claude:search" content="Ажил олгогч сүүлд идэвхтэй оюутнуудыг ажлын байранд тааруулж харна. Тааруулалтын оноо яагаас бүрдсэнийг тайлбарлана. Оюутны портфолиог хуудсан дотор нээж, доор нь тааруулалт, идэвх, урих, тэмдэглэл харуулна.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800;900&family=Inter+Tight:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<script src="transition.js"></script>
+<script src="modern.js" defer></script>
+<style>
+body{overflow:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:13vh 5vw 150px}
+.lead{font-size:16px;line-height:1.5;opacity:.65;max-width:600px;margin:0 0 28px}
+/* Ажлын байр сонгох */
+.job{border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:22px;background:linear-gradient(160deg,rgba(50,10,250,.16),rgba(255,255,255,.02) 55%);margin:0 0 26px}
+.job h2{font:500 22px "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 4px}
+.job>p{opacity:.65;font-size:14px;margin:0 0 16px;line-height:1.45}
+.presets{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin:0 0 14px}.presets::-webkit-scrollbar{display:none}
+.presets button{flex:none;min-height:44px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.03);color:#fff;border-radius:14px;padding:9px 14px;text-align:left;cursor:pointer;font:500 14px "Inter Tight",sans-serif;transition:border-color .2s,background .2s}
+.presets button small{display:block;opacity:.55;font-size:12px;margin-top:2px}
+.presets button[aria-pressed="true"]{background:#fff;color:#050505;border-color:#fff}
+.presets button:hover{border-color:rgba(255,255,255,.5)}
+.req{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.req>span.mono{opacity:.6;margin-right:4px}
+.req .k{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border-radius:99px;padding:5px 5px 5px 12px;font:500 13px "Inter Tight",sans-serif}
+.req .k button{width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
+.req input{flex:1 1 160px;min-width:0;min-height:38px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.25);color:#fff;font:500 16px "Inter Tight",sans-serif;outline:0;padding:6px 2px}
+.req input:focus{border-color:#9B87FF}
+/* Хэрэгслийн мөр */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 18px}
+.q{flex:1 1 220px;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.q:focus-within{border-color:#7B63FF}.q svg{width:18px;height:18px;flex:none;fill:none;stroke:#fff;stroke-width:2;opacity:.6}
+.q input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:500 16px "Inter Tight",sans-serif}.q input::placeholder{color:rgba(255,255,255,.5)}
+.sel{display:flex;align-items:center;gap:8px}.sel select{min-height:44px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:99px;color:#fff;font:500 14px "Inter Tight",sans-serif;padding:0 14px}.sel select option{background:#0E0E10}
+.bar .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.bar .chips::-webkit-scrollbar{display:none}.bar .chips button{flex:none}
+.cnt{opacity:.55;margin:0 0 12px}
+/* Оюутны карт */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.stu{position:relative;display:flex;flex-direction:column;gap:12px;background:#0E0E10;border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:18px;transition:border-color .25s,transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.stu:hover{border-color:rgba(255,255,255,.28);box-shadow:0 22px 50px rgba(0,0,0,.45)}
+@media(hover:hover){.stu:hover{transform:translateY(-3px)}}
+.stu.top1{border-color:rgba(155,135,255,.55)}
+.hd{display:flex;align-items:center;gap:12px}
+.av{position:relative;flex:none;width:48px;height:48px;border-radius:50%;background:#320AFA;display:grid;place-items:center;font:800 15px Onest,sans-serif}
+.av .on{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:#1FA34A;border:2.5px solid #0E0E10}
+.av .on.mid{background:#FFB020}.av .on.off{background:#666}
+.hd b{display:block;font:500 19px "Inter Tight",sans-serif}.hd small{display:block;opacity:.6;font-size:13px;margin-top:2px}
+.ring{margin-left:auto;flex:none;width:58px;height:58px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 15px Onest,sans-serif}
+.ring .lb{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;font:500 9px "JetBrains Mono",monospace;text-transform:uppercase;opacity:.55;margin-top:1px}
+.why{font-size:13px;line-height:1.45;opacity:.8;min-height:19px}
+.why b{color:#B9ABFF;font-weight:600}
+.sk{display:flex;flex-wrap:wrap;gap:5px}.sk span{border-radius:6px;padding:5px 9px;background:rgba(255,255,255,.08)}
+.sk span.hit{background:rgba(90,59,255,.4)}.sk span.miss{background:none;border:1px dashed rgba(255,255,255,.3);opacity:.7}
+.th{display:flex;gap:6px}.th img{width:72px;height:45px;border-radius:7px;object-fit:cover;display:block;background:#17171C}
+.th span{align-self:center;opacity:.55;font-size:12px}
+.ft{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.ft .btn{flex:1;text-align:center;min-height:44px}
+.ft .sv{flex:none;width:44px;padding:0;display:grid;place-items:center}
+.ft .sv[aria-pressed="true"]{background:#320AFA;border-color:#320AFA}
+.none{text-align:center;padding:60px 20px;border:1px dashed rgba(255,255,255,.18);border-radius:18px}.none b{display:block;font:500 22px "Inter Tight",sans-serif;margin-bottom:8px}.none p{opacity:.6;margin:0 0 16px;font-size:14px}
+.how{margin-top:40px;border-top:1px solid rgba(255,255,255,.1);padding-top:18px;max-width:760px}
+.how summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font:500 16px "Inter Tight",sans-serif}
+.how p,.how li{opacity:.75;line-height:1.55;font-size:14px}.how ul{padding-left:18px;margin:8px 0}
+/* Портфолио харагч */
+#view{position:fixed;inset:0;z-index:20;background:rgba(3,3,6,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#view.on{opacity:1;visibility:visible}
+.vin{max-width:1100px;margin:0 auto;padding:22px max(18px,3vw) 60px;transform:translateY(24px);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+#view.on .vin{transform:none}
+.vh2{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 0 14px;background:linear-gradient(rgba(3,3,6,.96) 70%,rgba(3,3,6,0))}
+.vh2 .who{min-width:0}.vh2 b{display:block;font:500 22px "Inter Tight",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vh2 small{opacity:.6;font-size:13px}
+.vh2 .sp{flex:1}
+.ib{flex:none;min-width:44px;height:44px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#fff;font:500 14px "Inter Tight",sans-serif;cursor:pointer;display:inline-grid;place-items:center;padding:0 12px;text-decoration:none}
+.ib:hover{background:rgba(255,255,255,.12)}
+.frame{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#050505;box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.fbar{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;background:#141418;border-bottom:1px solid rgba(255,255,255,.08)}
+.fbar i{width:11px;height:11px;border-radius:50%;background:#3a3a44}.fbar i:first-child{background:#FF5F57}.fbar i:nth-child(2){background:#FEBC2E}.fbar i:nth-child(3){background:#28C840}
+.url{flex:1;min-width:0;height:26px;border-radius:7px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;gap:6px;font:500 12px "JetBrains Mono",monospace;opacity:.8;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 10px}
+.fbar .ib{height:30px;min-width:30px;padding:0 8px;font-size:13px}
+.fwrap{position:relative;height:min(74vh,820px)}
+.vtab{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}.vtab button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:none;color:#fff;font:500 14px "Inter Tight",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.vtab button[aria-selected="true"]{background:#fff;color:#050505;border-color:#fff}.vtab button:disabled{opacity:.4;cursor:default}.vtab small{font:500 12px "JetBrains Mono",monospace;opacity:.65}.vtn{font-size:13px;opacity:.6}
+#pS{margin:0 0 4px}
+.fwrap iframe{width:100%;height:100%;border:0;display:block;background:#050505}
+.load{position:absolute;inset:0;padding:40px;display:grid;align-content:start;gap:14px;background:#050505;transition:opacity .3s}
+.load.gone{opacity:0;pointer-events:none}
+.load i{display:block;height:16px;border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.14),rgba(255,255,255,.06));background-size:200% 100%;animation:sh 1.2s linear infinite}
+.load i:nth-child(1){width:40%;height:22px}.load i:nth-child(2){width:70%;height:60px}.load i:nth-child(3){width:55%}.load i:nth-child(4){width:90%;height:140px}
+@keyframes sh{to{background-position:-200% 0}}
+.ferr{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;background:#050505}.ferr p{opacity:.7;margin:8px 0 16px}
+.info{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;margin-top:16px}
+.box{background:#0E0E10;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:18px}
+.box h3{font:500 11px "JetBrains Mono",monospace;text-transform:uppercase;opacity:.6;margin:0 0 12px;letter-spacing:.02em}
+.b7{grid-column:span 7}.b5{grid-column:span 5}.b4{grid-column:span 4}.b8{grid-column:span 8}.b12{grid-column:span 12}
+.big{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}.big b{font:500 46px/1 "Inter Tight",sans-serif;letter-spacing:-.04em}.big span{opacity:.6;font-size:14px}
+.pt{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:13px;margin:0 0 8px}
+.pt .tk{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}.pt .tk i{display:block;height:100%;background:linear-gradient(90deg,#320AFA,#9B87FF);border-radius:4px;transition:width .7s cubic-bezier(.22,1,.36,1)}
+.pt span:last-child{text-align:right;opacity:.65;font-family:"JetBrains Mono",monospace;font-size:12px}
+.rs{list-style:none;padding:0;display:grid;gap:8px;font-size:14px;line-height:1.45}
+.rs li{display:flex;gap:10px}.rs i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:800 11px Onest,sans-serif;font-style:normal;background:rgba(31,163,74,.22);color:#7BE3A0}
+.rs li.w i{background:rgba(255,176,32,.2);color:#FFC861}
+.tl{list-style:none;padding:0;margin:0;position:relative}.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1.5px;background:rgba(255,255,255,.12)}
+.tl li{position:relative;padding:0 0 12px 22px;font-size:14px}.tl li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:#320AFA;box-shadow:0 0 0 3px #0E0E10}
+.tl small{display:block;opacity:.55;font-size:12px;margin-top:2px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.box textarea{width:100%;min-height:80px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:12px;color:#fff;font:500 16px/1.45 "Inter Tight",sans-serif;padding:10px 12px;outline:0;resize:vertical}
+.box textarea:focus{border-color:#7B63FF}
+.simr{display:flex;flex-wrap:wrap;gap:8px}.simr button{display:flex;align-items:center;gap:8px;min-height:44px;border:1px solid rgba(255,255,255,.15);background:none;color:#fff;border-radius:99px;padding:4px 14px 4px 4px;cursor:pointer;font:500 14px "Inter Tight",sans-serif}
+.simr button i{width:34px;height:34px;border-radius:50%;background:#2E2E3A;display:grid;place-items:center;font:800 11px Onest,sans-serif;font-style:normal}
+.simr button:hover{border-color:rgba(255,255,255,.4)}
+.note{font-size:12px;opacity:.6;margin-top:8px}.note a{color:#fff}
+@media(max-width:900px){.b7,.b5,.b4,.b8{grid-column:span 12}}
+@media(max-width:700px){
+ .wrap{padding-left:18px;padding-right:18px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .job{padding:18px;border-radius:18px}
+ .vin{padding:12px 12px 40px}.vh2 b{font-size:18px}.vh2 .hide-s{display:none}
+ .fwrap{height:68vh}.url{font-size:11px}
+ .pt{grid-template-columns:110px 1fr 40px}
+}
+@media(prefers-reduced-motion:reduce){.stu,.vin,#view,.pt .tk i{transition:none}.load i{animation:none}}
+.presets{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));overflow:visible!important;gap:8px}
+.presets button{position:relative;width:100%;min-width:0;min-height:64px;padding:12px 34px 12px 14px;border-radius:16px;display:flex;flex-direction:column;justify-content:center}
+.presets button small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.presets button::after{content:"";position:absolute;right:12px;top:12px;width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3)}
+.presets button[aria-pressed="true"]::after{border-color:#320AFA;background:#320AFA radial-gradient(circle,#fff 0 3px,transparent 3.5px)}
+.stp{display:flex;align-items:center;gap:8px;margin:4px 0 10px;font:600 13px "Inter Tight",sans-serif;opacity:.9}
+.stp b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#320AFA;font:600 12px "JetBrains Mono",monospace}
+.stp span{font-weight:400;opacity:.55}
+.req{margin-top:2px}
+.sel{display:flex;align-items:center;gap:10px;max-width:100%}
+#sortSeg{max-width:100%}
+#sortSeg button[disabled]{opacity:.35;cursor:not-allowed}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lgd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:-4px 0 14px;font-size:11px;opacity:.6}
+.lgd span{display:inline-flex;align-items:center;gap:6px}
+.lgd i{width:9px;height:9px;border-radius:50%;background:#1FA34A}.lgd i.mid{background:#FFB020}.lgd i.off{background:#666}
+.lgd em{font-style:normal}
+@media(max-width:700px){.presets{grid-template-columns:repeat(2,minmax(0,1fr))}.presets button{min-height:58px;padding:10px 30px 10px 12px}.stp span{display:none}.sel{width:100%;overflow-x:auto}}
+</style>
+<link rel="stylesheet" href="modern.css">
+</head>
+<body>
+<a class="skip" href="#grid">Оюутнууд руу алгасах</a>
+<a class="logo" href="index.html"><img src="logo.png" alt="UFE Tech — нүүр"></a>
+<a class="talk" href="login.html">Нэвтрэх</a>
+<main class="wrap">
+ <span class="mono" style="opacity:.6">Ажил олгогч · Санал болголт</span>
+ <h1>Суралцаж буй оюутнууд</h1>
+ <p class="lead">СЭЗИС-д одоо суралцаж буй, сүүлийн 7 хоногт портфолиогоо шинэчилсэн оюутнууд. Ажлын байраа сонговол ур чадвараар нь тааруулж, хамгийн тохирохыг нь дээр гаргана.</p>
+
+ <section class="job" aria-labelledby="jT">
+  <h2 id="jT">Ямар ажилтан хайж байна вэ?</h2>
+  <p>Сонгосон ажилд хэр тохирохыг оюутан бүрт 0–100 оноогоор гаргаж, өндрөөс нь эрэмбэлнэ. Оноо юунаас бүрдсэнийг хуудасны доор тайлбарласан.</p>
+  <p class="stp"><b>1</b>Ажлын байраа сонго</p>
+  <div class="presets" id="presets" role="group" aria-label="Ажлын байрны загвар"></div>
+  <p class="stp"><b>2</b>Ур чадвараа нарийвчил<span> · × дарж хасна, бичээд Enter дарж нэмнэ</span></p>
+  <div class="req" id="req"></div>
+ </section>
+
+ <div class="bar" role="search">
+  <label class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="vh">Оюутан хайх</span><input id="q" type="search" placeholder="Нэр, ур чадвар…" autocomplete="off"></label>
+  <div class="chips" id="flt" role="group" aria-label="Шүүх"></div>
+  <div class="sel"><span class="mono" style="opacity:.6" id="sortL">Эрэмбэ</span><div id="sortSeg" aria-labelledby="sortL"></div><select id="sort" class="vh" tabindex="-1" aria-hidden="true"><option value="m">Тохирол</option><option value="a">Сүүлд идэвхтэй</option><option value="p">Төслийн тоо</option></select></div>
+ </div>
+ <p class="cnt mono" id="cnt" aria-live="polite"></p>
+ <p class="lgd mono" aria-label="Тэмдэглэгээ: ногоон өнөөдөр, шар 3 хоногт, саарал 7 хоногт портфолиогоо шинэчилсэн"><span><i></i>Өнөөдөр</span><span><i class="mid"></i>3 хоногт</span><span><i class="off"></i>7 хоногт</span><em>портфолиогоо шинэчилсэн</em></p>
+ <div class="grid" id="grid"></div>
+ <div class="none" id="none" hidden><b>Тохирох оюутан олдсонгүй</b><p>Шүүлтүүрээ цэвэрлэх эсвэл шаардлагатай ур чадварыг багасгаад үзээрэй.</p><button type="button" class="btn" id="reset">Шүүлтүүр цэвэрлэх</button></div>
+
+ <details class="how"><summary>Санал болголт хэрхэн ажилладаг вэ?</summary>
+  <p>Оноо 100 хүртэл бөгөөд 5 хэсгээс бүрдэнэ:</p>
+  <ul><li><b>Ур чадвар (55):</b> ажлын байрны шаардлагаас хэд нь оюутны ур чадварт байгаа.</li><li><b>Төслөөр нотлогдсон (20):</b> тэр ур чадвар нь бодит төсөлд ашиглагдсан эсэх.</li><li><b>Чиглэл (10):</b> ижил чиглэлийн оюутан эсэх.</li><li><b>Ажлын төрөл (8):</b> оюутны хайж буй ажил (дадлага, хагас, бүтэн цаг) таарч байгаа эсэх.</li><li><b>Идэвх (7):</b> портфолиогоо сүүлд хэзээ шинэчилсэн.</li></ul>
+  <p>AI оноог тааруулалтад ашигладаггүй, учир нь оюутан түүнийгээ нууцалж болно. Бүх тооцоо энэ хөтөч дотор явагдана. Өгөгдөл нь жишээ.</p>
+ </details>
+</main>
+
+<div id="view" role="dialog" aria-modal="true" aria-labelledby="vN" aria-hidden="true">
+ <div class="vin">
+  <div class="vh2"><button type="button" class="ib" id="vX" aria-label="Хаах">✕</button><div class="who"><b id="vN"></b><small id="vM"></small></div><span class="sp"></span>
+   <button type="button" class="ib" id="vP" aria-label="Өмнөх оюутан">‹</button><button type="button" class="ib" id="vNx" aria-label="Дараагийн оюутан">›</button><a class="ib hide-s" id="vO" href="#">Бүтэн хуудсаар ↗</a></div>
+  <div class="vtab" role="tablist" aria-label="Портфолио харах"><button type="button" role="tab" id="tU" aria-selected="true" aria-controls="pU">UFE портфолио</button><button type="button" role="tab" id="tS" aria-selected="false" aria-controls="pS">Өөрийн сайт <small id="tSd"></small></button><span class="vtn" id="tSn"></span></div>
+  <div id="pS" role="tabpanel" aria-labelledby="tS" hidden></div>
+  <div class="frame" id="pU" role="tabpanel" aria-labelledby="tU"><div class="fbar"><i></i><i></i><i></i><span class="url" id="vU"></span><button type="button" class="ib" id="vR" aria-label="Дахин ачаалах">↻</button></div>
+   <div class="fwrap"><iframe id="vF" title="Оюутны портфолио" loading="lazy"></iframe><div class="load" id="vL" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="ferr" id="vE" hidden><div><b>Портфолиог ачаалж чадсангүй</b><p>Сүлжээгээ шалгаад дахин оролдоно уу.</p><button type="button" class="btn pri" id="vE2">Дахин оролдох</button></div></div></div></div>
+  <div class="info">
+   <div class="box b7"><h3>Тохирол · <span id="vJ"></span></h3><div class="big"><b id="vS"></b><span id="vSl"></span></div><div id="vParts"></div></div>
+   <div class="box b5"><h3>Яагаад санал болгосон</h3><ul class="rs" id="vWhy"></ul></div>
+   <div class="box b4"><h3>Сүүлийн үйлдэл</h3><ul class="tl" id="vTl"></ul></div>
+   <div class="box b8"><h3>Холбоо барих</h3><div class="acts"><button class="btn pri" id="vInv" type="button">Ярилцлагад урих</button><button class="btn" id="vSave" type="button">Хадгалах</button></div><label class="vh" for="vNote">Миний тэмдэглэл</label><textarea id="vNote" maxlength="300" placeholder="Тэмдэглэл: яагаад сонирхсон, ярилцлагад юу асуух вэ… (зөвхөн танд харагдана)"></textarea><p class="note" id="vNt"></p></div>
+   <div class="box b12"><h3>Төстэй оюутнууд</h3><div class="simr" id="vSim"></div></div>
+  </div>
+ </div>
+</div>
+
+<nav class="dock"><a href="archive.html">Архив</a><a href="active.html" aria-current="page">Оюутнууд</a><a href="projects.html">Төслүүд</a><a href="employer.html">Самбар</a></nav>
+<span class="tag mono">Жишээ өгөгдөл · хугацаа, оноо зохиомол</span>
+<script src="data.js"></script>
+<script>
+(function(){
+var S=UFE.S,esc=UFE.esc,$=function(id){return document.getElementById(id)},ROLE=UFE.role();
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ini(n){return n.split(' ').map(function(w){return w[0]}).join('')}
+function slug(n){return n.replace(/^[^.]*\.\s*/,'').toLowerCase()}
+
+/* ---------- Ажлын байр ---------- */
+var JOBS=UFE.JOBS,JS=UFE.ld('ufe-job',null)||{id:'ux'},job=null;
+function setJob(o,keepFocus){JS=o;UFE.sv('ufe-job',o);
+ job=o.id==='all'?null:o.id==='custom'?{t:'Өөрийн ажлын байр',dir:'',k:o.k||[],type:''}:JOBS.filter(function(j){return j.id===o.id})[0]||JOBS[0];
+ paintJob();render()}
+function paintJob(){$('presets').innerHTML=[['all','Бүгд','Тааруулахгүй']].concat(JOBS.map(function(j){return[j.id,j.t,j.k.slice(0,3).join(' · ')]})).concat([['custom','Өөрийн','Ур чадвар нэмэх']]).map(function(p){return'<button type="button" data-j="'+p[0]+'" aria-pressed="'+(JS.id===p[0])+'">'+esc(p[1])+'<small>'+esc(p[2])+'</small></button>'}).join('');
+ var r=$('req');if(!job){r.innerHTML='<span class="mono">Ажлын байр сонгоогүй тул бүх оюутныг портфолиогоо сүүлд шинэчилснээр нь харуулж байна.</span>';return}
+ r.innerHTML='<span class="mono">Шаардлага</span>'+job.k.map(function(k,j){return'<span class="k">'+esc(k)+'<button type="button" data-x="'+j+'" aria-label="'+esc(k)+' хасах">×</button></span>'}).join('')+'<input id="reqI" maxlength="24" placeholder="Ур чадвар нэмэх, Enter" aria-label="Шаардлагатай ур чадвар нэмэх" autocomplete="off">'}
+$('presets').onclick=function(e){var b=e.target.closest('button[data-j]');if(!b)return;var id=b.dataset.j;setJob(id==='custom'?{id:'custom',k:(job?job.k.slice():[])}:{id:id});if(id==='custom'){var i=$('reqI');if(i)i.focus()}};
+$('req').addEventListener('click',function(e){var b=e.target.closest('button[data-x]');if(!b)return;var k=job.k.slice();k.splice(+b.dataset.x,1);setJob({id:'custom',k:k});var i=$('reqI');if(i)i.focus()});
+$('req').addEventListener('keydown',function(e){if(e.target.id!=='reqI'||e.key!=='Enter')return;e.preventDefault();var v=e.target.value.trim();if(!v)return;var k=job.k.slice();if(k.length<8&&!k.some(function(x){return x.toLowerCase()===v.toLowerCase()}))k.push(v);setJob({id:'custom',k:k});var i=$('reqI');if(i)i.focus()});
+
+/* ---------- Жагсаалт ---------- */
+var F=[['all','Бүгд'],['day','Өнөөдөр шинэчилсэн'],['saved','Хадгалсан']],flt='all',q=$('q'),list=[];
+$('flt').innerHTML=F.map(function(f){return'<button type="button" data-f="'+f[0]+'" aria-pressed="'+(f[0]===flt)+'">'+f[1]+'</button>'}).join('');
+$('flt').onclick=function(e){var b=e.target.closest('button[data-f]');if(!b)return;flt=b.dataset.f;[].forEach.call($('flt').children,function(c){c.setAttribute('aria-pressed',c===b)});render()};
+var tm;q.oninput=function(){clearTimeout(tm);tm=setTimeout(render,120)};$('sort').onchange=function(){delete this.dataset.auto;render()};
+$('reset').onclick=function(){q.value='';flt='all';[].forEach.call($('flt').children,function(c){c.setAttribute('aria-pressed',c.dataset.f==='all')});render()};
+function ring(v){var C=2*Math.PI*24;return'<div class="ring" aria-label="Тохирол '+v+' хувь"><svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="24" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="5"/><circle cx="29" cy="29" r="24" fill="none" stroke="'+(v>=70?'#9B87FF':v>=40?'#FFC861':'rgba(255,255,255,.45)')+'" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(C*v/100).toFixed(1)+' '+C.toFixed(1)+'"/></svg><b>'+v+'</b><span class="lb">тохирол</span></div>'}
+function dot(a){return a<1440?'':a<4320?' mid':' off'}
+function compute(){var t=q.value.trim().toLowerCase();
+ return S.map(function(s,i){return{s:s,i:i,a:UFE.active(i),m:job?UFE.match(s,job):null,pj:UFE.projectsOf(s[0])}}).filter(function(o){
+  if(!UFE.visibleTo(o.s,ROLE))return false;if(o.a>10080)return false;
+  if(flt==='day'&&o.a>=1440)return false;if(flt==='saved'&&!UFE.isSaved(o.s[0]))return false;
+  if(t){var h=(o.s[0]+' '+o.s[1]+' '+o.s[3].join(' ')+' '+o.pj.join(' ')).toLowerCase();if(!t.split(/\s+/).every(function(w){return h.indexOf(w)>=0}))return false}return true})
+ .sort(function(a,b){var k=$('sort').value;if(k==='m'&&job)return b.m.score-a.m.score||a.a-b.a;if(k==='p')return b.pj.length-a.pj.length||a.a-b.a;return a.a-b.a})}
+function render(){list=compute();var sk=$('sort');sk.options[0].disabled=!job;if(!job&&sk.value==='m'){sk.value='a';sk.dataset.auto=1}else if(job&&sk.dataset.auto){sk.value='m';delete sk.dataset.auto}
+ $('cnt').textContent=list.length+' оюутан'+(job?' · "'+job.t+'"-д тааруулав':'');
+ $('none').hidden=list.length>0;
+ $('grid').innerHTML=list.map(function(o,n){var s=o.s,m=o.m,hit=m?m.hit.map(function(x){return x.toLowerCase()}):[];
+  var sk=s[3].map(function(k){var on=m&&m.hit.some(function(h){return k.toLowerCase().indexOf(h.toLowerCase())>=0||h.toLowerCase().indexOf(k.toLowerCase())>=0});return'<span class="'+(on?'hit':'')+'">'+esc(k)+'</span>'}).join('')+(m?m.miss.slice(0,2).map(function(k){return'<span class="miss" title="Шаардлагатай ч алга">'+esc(k)+'</span>'}).join(''):'');
+  var th=o.pj.slice(0,3).map(function(p){var x=UFE.P.findIndex(function(z){return z[0]===p});return'<img src="'+UFE.pimg(x)+'" alt="" loading="lazy">'}).join('');
+  return'<article class="stu'+(m&&n===0&&m.score>=50?' top1':'')+'" data-i="'+o.i+'"><div class="hd"><div class="av" aria-hidden="true">'+esc(ini(s[0]))+'<span class="on'+dot(o.a)+'"></span></div><div><b>'+esc(s[0])+'</b><small>'+esc(s[1])+' · '+esc(s[2])+' · '+UFE.ago(o.a)+' шинэчилсэн</small></div>'+(m?ring(m.score):'')+'</div>'+
+   '<p class="why">'+(m?(m===list[0].m&&m.score>=50?'<b>Хамгийн тохирох · </b>':'')+esc(m.why.join(' · ')||'Шаардлагатай ур чадвар таараагүй'):esc(s[6]))+'</p><div class="sk mono">'+sk+'</div>'+
+   (th?'<div class="th">'+th+'<span>'+o.pj.length+' төсөл</span></div>':'')+
+   '<div class="ft"><button type="button" class="btn pri" data-open="'+o.i+'">Портфолио нээх</button><button type="button" class="btn sv" data-sv="'+o.i+'" aria-pressed="'+UFE.isSaved(s[0])+'" aria-label="'+esc(s[0])+' хадгалах">'+(UFE.isSaved(s[0])?'★':'☆')+'</button></div></article>'}).join('')}
+$('grid').onclick=function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.open!=null)openV(+b.dataset.open,b);
+ if(b.dataset.sv!=null){var s=S[+b.dataset.sv],on=UFE.isSaved(s[0]);if(on)UFE.unsave(s[0]);else UFE.save(s);b.setAttribute('aria-pressed',!on);b.textContent=on?'☆':'★';
+  if(window.UFE_toast)UFE_toast(s[0]+(on?' самбараас хасагдлаа':' самбарт хадгалагдлаа'),function(){if(on)UFE.save(s);else UFE.unsave(s[0]);render()})}};
+
+/* ---------- Портфолио харагч: хуудсан дотор ажиллана, доор нь нэмэлт мэдээлэл ---------- */
+var view=$('view'),fr=$('vF'),ci=-1,back=null,lt,wireR=null;
+function openV(i,from){if(!view.classList.contains('on'))back=from||document.activeElement;ci=i;var s=S[i],a=UFE.active(i),m=job?UFE.match(s,job):null;
+ $('vN').textContent=s[0];$('vM').textContent=s[1]+' · '+s[2]+' · '+UFE.ago(a)+' шинэчилсэн';
+ $('vU').textContent='ufe.mn/portfolio/'+slug(s[0]);$('vO').href='student.html#'+i;
+ SU=UFE.site(s[0]);var sd='';try{sd=SU?new URL(SU).hostname.replace(/^www\./,''):''}catch(_){}
+ $('tS').disabled=!SU;$('tSd').textContent=sd;$('tSn').textContent=SU?'':'Энэ оюутан өөрийн сайт оруулаагүй';
+ tab('u');
+ /* Тохирол */
+ if(m){$('vJ').textContent=job.t;$('vS').textContent=m.score;$('vSl').textContent='/ 100 тохирол';
+  $('vParts').innerHTML=m.parts.map(function(p){return'<div class="pt"><span>'+p[0]+'</span><span class="tk"><i style="width:0" data-w="'+(p[1]/p[2]*100).toFixed(0)+'"></i></span><span>'+p[1]+'/'+p[2]+'</span></div>'}).join('');
+  setTimeout(function(){[].forEach.call($('vParts').querySelectorAll('i'),function(x){x.style.width=x.dataset.w+'%'})},reduce?0:80);
+  $('vWhy').innerHTML=(m.hit.length?'<li><i>✓</i><span>Таарсан: '+esc(m.hit.join(', '))+'</span></li>':'')+(m.proven.length?'<li><i>✓</i><span>Төслөөр нотлогдсон: '+esc(m.proven.join(', '))+'</span></li>':'')+
+   (UFE.want(s[0])?'<li><i>✓</i><span>Хайж буй: '+esc(UFE.want(s[0]))+'</span></li>':'')+(m.miss.length?'<li class="w"><i>!</i><span>Дутуу: '+esc(m.miss.join(', '))+'. Ярилцлагад асууж болно.</span></li>':'<li><i>✓</i><span>Бүх шаардлага хангагдсан.</span></li>')}
+ else{$('vJ').textContent='ажлын байр сонгоогүй';$('vS').textContent='—';$('vSl').textContent='Дээр ажлын байр сонговол тохирлыг тооцно';$('vParts').innerHTML='';
+  var E=UFE.evidence(s);$('vWhy').innerHTML='<li><i>✓</i><span>'+E.got+'/'+E.total+' ур чадвар төслөөр нотлогдсон</span></li><li><i>✓</i><span>'+UFE.projectsOf(s[0]).length+' төсөлтэй</span></li><li><i>✓</i><span>Сүүлд '+UFE.ago(a)+' идэвхтэй</span></li>'}
+ /* Идэвх (жишээ) */
+ var pj=UFE.projectsOf(s[0]);$('vTl').innerHTML='<li>Портфолиогоо шинэчилсэн<small>'+UFE.ago(a)+'</small></li>'+(pj.length?'<li>"'+esc(pj[pj.length-1])+'" төсөл нэмсэн<small>'+UFE.ago(a+2880+i*300)+'</small></li>':'')+'<li>AI үнэлгээ хийлгэсэн<small>'+UFE.ago(a+7200+i*600)+'</small></li>';
+ /* Холбоо барих: Архив, портфолиотой ижил урих цонх, тэмдэглэл */
+ wireR=UFE.wire($('vSave'),$('vInv'),function(){return S[ci]},$('vNt'));wireR();
+ var N=UFE.ld('ufe-notes',{});$('vNote').value=N[s[0]]||'';
+ /* Төстэй оюутнууд */
+ var sim=S.map(function(x,j){return{x:x,j:j,sc:(x[1]===s[1]?2:0)+x[3].filter(function(k){return s[3].indexOf(k)>=0}).length}}).filter(function(o){return o.j!==i&&o.sc>0&&UFE.visibleTo(o.x,ROLE)}).sort(function(a,b){return b.sc-a.sc}).slice(0,4);
+ $('vSim').innerHTML=sim.length?sim.map(function(o){return'<button type="button" data-j="'+o.j+'"><i aria-hidden="true">'+esc(ini(o.x[0]))+'</i>'+esc(o.x[0])+'</button>'}).join(''):'<p class="note">Төстэй оюутан олдсонгүй.</p>';
+ try{history.replaceState(null,'','#s-'+i)}catch(_){}
+ if(!view.classList.contains('on')){view.classList.add('on');view.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';setTimeout(function(){$('vX').focus({preventScroll:true})},60)}
+ view.scrollTop=0}
+/* Таб: UFE портфолио | оюутны өөрийн сайт (явцын мөртэй ачаална) */
+var SU='',sf=null;
+function tab(k){var on=k==='s'&&SU;$('tU').setAttribute('aria-selected',!on);$('tS').setAttribute('aria-selected',!!on);$('pU').hidden=!!on;$('pS').hidden=!on;
+ if(sf){sf.destroy();sf=null}
+ if(on){fr.removeAttribute('src');clearTimeout(lt);sf=UFE_siteFrame($('pS'),SU,{h:'min(72vh,760px)'})}else load()}
+$('tU').onclick=function(){tab('u')};$('tS').onclick=function(){if(!this.disabled)tab('s')};
+$('tU').parentNode.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.stopPropagation();e.preventDefault();var t=$('tS').disabled?$('tU'):(document.activeElement===$('tU')?$('tS'):$('tU'));t.click();t.focus()});
+function load(){$('vE').hidden=true;$('vL').classList.remove('gone');clearTimeout(lt);
+ lt=setTimeout(function(){if(!$('vL').classList.contains('gone')){$('vE').hidden=false;$('vL').classList.add('gone')}},10000);
+ fr.src='student.html?embed=1#'+ci}
+fr.addEventListener('load',function(){if(!fr.getAttribute('src'))return;clearTimeout(lt);$('vL').classList.add('gone')});
+$('vR').onclick=$('vE2').onclick=load;
+function closeV(){if(!view.classList.contains('on'))return;if(sf){sf.destroy();sf=null}view.classList.remove('on');view.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';clearTimeout(lt);
+ setTimeout(function(){if(!view.classList.contains('on'))fr.removeAttribute('src')},350);
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}render();
+ var t=back&&document.contains(back)?back:document.querySelector('[data-open="'+ci+'"]');if(t&&t.focus)t.focus({preventScroll:true});back=null}
+function step(d){var L=list.map(function(o){return o.i});if(!L.length)return;var k=L.indexOf(ci);openV(L[((k<0?0:k+d)%L.length+L.length)%L.length])}
+$('vX').onclick=closeV;$('vP').onclick=function(){step(-1)};$('vNx').onclick=function(){step(1)};
+view.addEventListener('click',function(e){if(e.target===view)closeV()});
+$('vSim').onclick=function(e){var b=e.target.closest('button[data-j]');if(b)openV(+b.dataset.j)};
+var nt;$('vNote').oninput=function(){clearTimeout(nt);var v=this.value.trim(),n=S[ci][0];nt=setTimeout(function(){var N=UFE.ld('ufe-notes',{});if(v)N[n]=v;else delete N[n];UFE.sv('ufe-notes',N);$('vNt').textContent='Тэмдэглэл хадгалагдлаа · Самбарт харагдана'},350)};
+addEventListener('keydown',function(e){if(!view.classList.contains('on'))return;var tg=e.target&&e.target.tagName;
+ if(e.key==='Escape'&&!document.querySelector('dialog[open]')){e.preventDefault();closeV();return}
+ if(tg==='INPUT'||tg==='TEXTAREA')return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);
+ if(e.key==='Tab'){var f=[].filter.call(view.querySelectorAll('button,a[href],textarea,iframe'),function(x){return x.offsetParent!==null||x.tagName==='IFRAME'});if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+addEventListener('keydown',function(e){var tg=e.target&&e.target.tagName;if(e.key==='/'&&tg!=='INPUT'&&tg!=='TEXTAREA'&&!view.classList.contains('on')){e.preventDefault();q.focus()}});
+
+window.UFE_openStudent=function(i){if(S[i]&&UFE.visibleTo(S[i],ROLE))openV(i)};
+setJob(JS);
+var m0=/^#s-(\d+)$/.exec(location.hash);if(m0&&S[+m0[1]])setTimeout(function(){openV(+m0[1])},300);
+
+/* Эрэмбэ: сегмент товч (нуусан select-тэй синк) */
+(function(){var sel=$('sort'),seg=UFE_seg($('sortSeg'),[['m','Тохирол'],['a','Сүүлд шинэчилсэн'],['p','Төслийн тоо']],sel.value,function(v){if(v==='m'&&!job)return;sel.value=v;delete sel.dataset.auto;render()});
+ function sync(){var b=$('sortSeg').querySelector('[data-v="m"]');b.disabled=!job;b.title=job?'':'Эхлээд ажлын байр сонгоно уу';if(seg.get()!==sel.value)seg.set(sel.value)}
+ new MutationObserver(sync).observe($('cnt'),{childList:true,characterData:true,subtree:true});sync()})();
+})();
+</script>
+</body>
+</html>

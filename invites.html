@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UFE Portfolio — Урилга</title>
+<meta name="claude:search" content="UFE Portfolio-д оюутны хүлээн авсан ярилцлагын урилгууд. Ирсэн, Хүлээж авсан, Татгалзсан гэсэн табтай жагсаалтад компани, ажлын байр, огноо, цаг харагдаж, урилга бүрийг хүлээж авах эсвэл татгалзах товчтой.">
+<meta name="description" content="Оюутанд ирсэн ярилцлагын урилгууд (жишээ).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800;900&family=Inter+Tight:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<script src="transition.js"></script>
+<script src="modern.js" defer></script>
+<style>
+body{overflow:auto}
+.empty a{color:#fff}
+.prep{margin-top:10px;font-size:14px}.prep summary{cursor:pointer;display:inline-flex;align-items:center;min-height:32px;opacity:.85}.prep ul{margin:6px 0 0;padding-left:18px;line-height:1.6;opacity:.85}
+.msg{font-size:14px;opacity:.8;margin-top:8px;line-height:1.45;font-style:italic}
+.wrap{max-width:860px;margin:0 auto;padding:13vh 5vw 140px}
+.list{margin-top:26px;border-top:1px solid rgba(255,255,255,.12)}
+.item{display:grid;grid-template-columns:56px 1fr auto;gap:18px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.12);transition:opacity .4s,transform .4s}
+.item.out{opacity:0;transform:translateX(30px)}
+.swr{position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.12)}
+.swr .item{position:relative;z-index:1;background:#050505;border-bottom:0;touch-action:pan-y;transition:transform .5s cubic-bezier(.34,1.3,.64,1),opacity .4s}.swr .item.drag{transition:none}
+.swr::before,.swr::after{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 22px;font:600 14px "Inter Tight",sans-serif;opacity:0;transition:opacity .2s}
+.swr::before{content:"✓  Хүлээж авах";left:0;right:40%;background:linear-gradient(90deg,#157A37,rgba(21,122,55,0))}
+.swr::after{content:"Татгалзах  ✕";right:0;left:40%;justify-content:flex-end;background:linear-gradient(270deg,#B3261E,rgba(179,38,30,0))}
+.swr[data-dir=ok]::before,.swr[data-dir=no]::after{opacity:.5}.swr.arm[data-dir=ok]::before,.swr.arm[data-dir=no]::after{opacity:1}
+.swhint{font-size:13px;opacity:.6;margin:12px 0 10px}@media(hover:hover) and (pointer:fine){.swhint{display:none}}
+.co{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font:800 18px Onest,sans-serif}
+.item h3{font:500 22px/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.item p{font-size:14px;opacity:.6;margin-top:4px}
+.act{display:flex;gap:8px}
+.st{padding:8px 14px;border-radius:99px;font:500 13px "Inter Tight",sans-serif;background:rgba(255,255,255,.1)}
+.st.ok{background:#320AFA}
+.empty{padding:40px 0;opacity:.5;font-size:15px}
+@media(max-width:640px){.item{grid-template-columns:44px 1fr}.act{grid-column:1/-1}.co{width:44px;height:44px}}
+</style>
+<link rel="stylesheet" href="modern.css">
+</head>
+<body>
+<a class="logo" href="index.html"><img src="logo.png" alt="UFE Tech — нүүр"></a>
+<a class="talk" href="login.html">Нэвтрэх</a>
+<main class="wrap">
+ <span class="mono" style="opacity:.6">05 · Урилга</span>
+ <h1>Урилга</h1>
+ <div class="chips" id="tabs"></div>
+ <p class="swhint">Шударч шийдээрэй: баруун тийш — хүлээж авах, зүүн тийш — татгалзах.</p>
+ <div class="list" id="list" aria-live="polite"></div>
+</main>
+<nav class="dock"><a href="archive.html">Архив</a><a href="projects.html">Төслүүд</a><a href="review.html">AI үнэлгээ</a><a href="invites.html" aria-current="page">Урилга</a></nav>
+<span class="tag mono">Жишээ урилга · бодит компани биш</span>
+<script src="data.js"></script>
+<script>
+(function(){
+var ld=UFE.ld,sv=UFE.sv;
+var I=UFE.inbox();
+function decide(x,a){x.s=a;sv('ufe-inv',I);if(x.id){var L=ld('ufe-sent',[]);L.forEach(function(y){if(y.id===x.id)y.s=a==='new'?'wait':a});sv('ufe-sent',L)}}
+var T=[["new","Ирсэн"],["ok","Хүлээж авсан"],["no","Татгалзсан"]],cur="new",tabs=document.getElementById('tabs'),list=document.getElementById('list');
+T.forEach(function(t){var b=document.createElement('button');b.onclick=function(){cur=t[0];render()};b.dataset.k=t[0];tabs.appendChild(b)});
+function badge(){var a=document.querySelector('.dock a[href="invites.html"]');if(!a)return;var bd=a.querySelector('.bdg'),nn=I.filter(function(x){return x.s==='new'}).length;
+ if(!nn){if(bd)bd.remove();return}if(!bd){a.insertAdjacentHTML('beforeend','<span class="bdg"></span>');bd=a.querySelector('.bdg')}bd.textContent=nn;bd.setAttribute('aria-label',nn+' шинэ')}
+function render(){badge();[].forEach.call(tabs.children,function(b,i){var n=I.filter(function(x){return x.s===T[i][0]}).length;b.textContent=T[i][1]+' · '+n;b.setAttribute('aria-pressed',b.dataset.k===cur)});
+ var L=I.filter(function(x){return x.s===cur});list.innerHTML=L.length?'':'<div class="empty">'+(cur==='new'?'Шинэ урилга алга. Портфолиогоо сайжруулбал ажил олгогч илүү олон урьдаг. <a href="review.html">AI үнэлгээ →</a>':'Энд одоогоор урилга алга.')+'</div>';
+ L.forEach(function(x){var el=document.createElement('div');el.className='item';
+  el.innerHTML='<div class="co" style="background:'+x.k+'">'+x.c.split(' ')[1][0]+'</div><div><h3>'+UFE.esc(x.r)+'</h3><p>'+x.c+' · '+UFE.esc(x.d)+'</p>'+(x.m?'<p class="msg">“'+UFE.esc(x.m)+'”</p>':'')+(x.s==='ok'?'<details class="prep"><summary>Ярилцлагад бэлдэх</summary><ul><li>Компанийн бүтээгдэхүүн, үйлчилгээг 10 минут судлах</li><li>Хамгийн сайн төслөө 2 минутад: асуудал → шийдэл → үр дүн</li><li>Тоон үр дүнгээ нэг өгүүлбэрээр хэлэхэд бэлэн байх</li><li>Ажил олгогчоос асуух 2–3 асуулт бэлдэх</li></ul></details>':'')+'</div><div class="act">'+(x.s==='new'?'<button class="btn" data-a="no">Татгалзах</button><button class="btn pri" data-a="ok">Хүлээж авах</button>':'<span class="st '+(x.s==='ok'?'ok':'')+'">'+(x.s==='ok'?'Хүлээж авсан':'Татгалзсан')+'</span>')+'</div>';
+  function act(a){decide(x,a);render();UFE_toast(a==='ok'?'Урилгыг хүлээж авлаа':'Урилгаас татгалзлаа',function(){decide(x,'new');render()})}
+  el.querySelectorAll('button').forEach(function(b){b.onclick=function(){el.classList.add('out');setTimeout(function(){act(b.dataset.a)},380)}});
+  if(x.s==='new'){var w=document.createElement('div');w.className='swr';w.appendChild(el);list.appendChild(w);swipe(w,el,act)}else list.appendChild(el)})}
+/* Шудрах: баруун тийш — хүлээж авах, зүүн тийш — татгалзах (iPhone Mail шиг). Товчнууд хэвээр */
+function swipe(w,el,act){var sx=0,sy=0,dx=0,on=false,lock=null;
+ el.addEventListener('pointerdown',function(e){if(e.button>0||e.target.closest('button,a,summary,details'))return;on=true;lock=null;sx=e.clientX;sy=e.clientY;dx=0});
+ el.addEventListener('pointermove',function(e){if(!on)return;var mx=e.clientX-sx,my=e.clientY-sy;
+  if(lock===null&&(Math.abs(mx)>8||Math.abs(my)>8)){lock=Math.abs(mx)>Math.abs(my)*1.2?'x':'y';if(lock==='x'){el.classList.add('drag');try{el.setPointerCapture(e.pointerId)}catch(_){}}}
+  if(lock!=='x')return;dx=Math.abs(mx)>130?(mx>0?1:-1)*(130+(Math.abs(mx)-130)*.25):mx;el.style.transform='translateX('+dx+'px)';w.dataset.dir=dx>0?'ok':'no';var arm=Math.abs(dx)>100;if(arm&&!w.classList.contains('arm')&&window.UFE_tick)UFE_tick();w.classList.toggle('arm',arm)});
+ function end(){if(!on)return;on=false;el.classList.remove('drag');
+  if(lock==='x'&&Math.abs(dx)>100){var a=dx>0?'ok':'no';el.style.transform='translateX('+(dx>0?'110%':'-110%')+')';setTimeout(function(){act(a)},280)}else{el.style.transform='';w.classList.remove('arm')}}
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+render();
+})();
+</script>
+</body>
+</html>
