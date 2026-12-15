@@ -1,3 +1,5 @@
+/* Хуучин хадгалсан өгөгдөлд үлдсэн жишээ нэрийг шинэ нэрээр солино */
+(function(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('ufe-')===0){var v=localStorage.getItem(k);if(v&&v.indexOf('Б. Анужин')>=0)localStorage.setItem(k,v.split('Б. Анужин').join('Ууганбаяр'))}}}catch(e){}})();
 /* UFE Portfolio — жишээ өгөгдөл (бүгд зохиомол: бодит хүн, бодит төсөл биш).
    Архив, Төслүүд, ажил олгогчийн самбар энэ ганц эх сурвалжийг хуваалцана. */
 window.UFE = (function(){
