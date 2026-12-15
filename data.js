@@ -119,7 +119,7 @@ window.UFE = (function(){
   /* Төслийн зураг: жишээ төсөлд img/pNN.jpg, өөрийн төсөлд байршуулсан зураг, зураггүй бол өнгөт хавтас */
   function cover(t){ var c = ['#320AFA','#0E8A6B','#C42B26','#5B2BD6','#E2611B','#1565C0'][t.length % 6], l = String(t).trim().slice(0, 2);
     return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400"><defs><radialGradient id="g" cx=".75" cy=".2" r="1"><stop offset="0" stop-color="' + c + '"/><stop offset="1" stop-color="#08080c"/></radialGradient></defs><rect width="640" height="400" fill="url(#g)"/><text x="40" y="350" font-family="Inter Tight,Arial,sans-serif" font-size="150" font-weight="700" fill="#fff" fill-opacity=".9">' + esc(l) + '</text></svg>'); }
-  function pimg(i){ if (i < BASEP) return 'img/p' + pad(i + 1) + '.jpg'; return MYIMG[i] || cover(P[i] ? P[i][0] : ''); }
+  function pimg(i){ if (i < BASEP) return 'img/p' + pad(i + 1) + '.jpg?v=3'; return MYIMG[i] || cover(P[i] ? P[i][0] : ''); }
   function mine(i){ return i >= BASEP; }
   /* ===== Санал болгох систем: ажлын байр ↔ оюутан, ур чадвараар тааруулна (бүгд энэ хөтөч дотор, тайлбартай) ===== */
   var JOBS = [
