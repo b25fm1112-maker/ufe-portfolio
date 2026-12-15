@@ -116,7 +116,7 @@ function render(i){var rt=document.getElementById('realTag');if(rt)rt.textConten
  var SU=UFE.site(s[0]),EMB=document.documentElement.classList.contains('ufe-embed');
  if(SU){var sh='';try{sh=new URL(SU).hostname.replace(/^www\./,'')}catch(_){}
   h+='<section class="sec site"><span class="mono" style="opacity:.6">Өөрийн сайт · '+esc(sh)+'</span><h2>Портфолио сайт</h2><p class="note" style="margin:0 0 14px">'+(mine?'Таны оруулсан сайт. Ажил олгогч UFE-ээс гаралгүйгээр яг ингэж нээж үзнэ. ':'')+'Доорх мөр нь сайт ямар алхмаар ачаалж байгааг харуулна.</p>'+
-   (EMB?'<p><a class="btn" href="'+esc(SU)+'" target="_blank" rel="noopener noreferrer">'+esc(sh)+' нээх ↗</a></p>':'<div id="siteF"></div>')+(mine?'<p class="note"><a href="upload.html">Холбоосоо солих</a></p>':'')+'</section>'}
+   '<div id="siteF"></div>'+(mine?'<p class="note"><a href="upload.html">Холбоосоо солих</a></p>':'')+'</section>'}
  else if(mine)h+='<section class="sec site"><span class="mono" style="opacity:.6">Өөрийн сайт</span><h2>Портфолио сайтаа холбох уу?</h2><p class="note">Behance, GitHub Pages, Vercel гэх мэт сайт байвал холбоосоо оруулаарай. Ажил олгогч UFE дотроос шууд нээж үзнэ.</p><p><a class="btn" href="upload.html">Холбоос нэмэх</a></p></section>';
  /* Төслүүд */
  h+='<section class="sec"><span class="mono" style="opacity:.6">01 · Төслүүд · '+pj.length+'</span><h2>Хийсэн ажил</h2><div class="pjs'+(pj.length===1?' one':'')+'">'+pj.map(function(p){var pi=P.indexOf(p);
@@ -132,7 +132,7 @@ function render(i){var rt=document.getElementById('realTag');if(rt)rt.textConten
   .filter(function(o){return o.j!==i&&o.sc>0&&UFE.visibleTo(o.x,ROLE)}).sort(function(a,b){return b.sc-a.sc||a.j-b.j}).slice(0,3);
  if(sim.length)h+='<section class="sec"><span class="mono" style="opacity:.6">03 · Төстэй оюутнууд</span><h2>Мөн үзэх</h2><div class="sim">'+sim.map(function(o){return'<a class="c st" href="student.html#'+o.j+'"><i aria-hidden="true">'+ini(o.x[0])+'</i><div><b>'+esc(o.x[0])+'</b><small>'+o.x[1]+' · '+o.x[2]+'</small></div></a>'}).join('')+'</div></section>';
  main.innerHTML=h;
- if(SU&&!EMB&&window.UFE_siteFrame)UFE_siteFrame(document.getElementById('siteF'),SU,{h:'min(70vh,640px)'});
+ if(SU&&window.UFE_siteFrame)UFE_siteFrame(document.getElementById('siteF'),SU,{h:EMB?'min(62vh,520px)':'min(70vh,640px)'});
  if(emp){var note=document.getElementById('note');
   UFE.wire(document.getElementById('save'),document.getElementById('inv'),function(){return s},note)();
   var nbT=document.getElementById('nbT'),nbo;nbT.oninput=function(){clearTimeout(nbo);nbo=setTimeout(function(){var N=UFE.ld('ufe-notes',{}),v=nbT.value.trim();if(v)N[s[0]]=v;else delete N[s[0]];UFE.sv('ufe-notes',N)},300)}}
