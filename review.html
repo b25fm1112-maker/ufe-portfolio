@@ -113,7 +113,7 @@ html.noanim .trk i,html.noanim .pf .bar i{transition:none!important}
 <a class="talk" href="login.html">Нэвтрэх</a>
 <main class="wrap">
  <div class="top">
-  <div><span class="mono" style="opacity:.6">04 · AI үнэлгээ · Б. Анужин</span><h1>Миний CV</h1></div>
+  <div><span class="mono" style="opacity:.6">04 · AI үнэлгээ · Ууганбаяр</span><h1>Миний CV</h1></div>
   <div class="tools"><span class="mono" style="opacity:.6" id="vsL">CV хувилбар</span><div class="vs" id="vs" role="group" aria-labelledby="vsL"></div><input id="up" class="vh" type="file" accept=".pdf,.doc,.docx"><label class="btn acc" for="up">CV байршуулах</label></div>
  </div>
  <div class="ainote"><span><b>AI</b> зөвхөн зөвлөгөө өгнө</span><span>Оноо анхдагчаар зөвхөн танд харагдана</span><span>Ажилд авах шийдвэрийг хүн гаргана</span><details class="howai"><summary>Оноо хэрхэн гардаг вэ?</summary><p>Жишээ загвар: 4 ур чадвар тус бүрийг CV хэр нотолж буйгаар 0–100 оноогоор үнэлж, дунджийг нийт оноо болгоно (v4: 86, 82, 88, 80 → 84). 85+ Ногоон, 60–84 Шар, 60-аас доош Улаан бүс. Одоогоор бодит AI холбогдоогүй; бодит хувилбарт үнэлгээг хүн хянана.</p></details></div>
@@ -221,7 +221,7 @@ document.getElementById('good').innerHTML=GOOD.map(function(x){return'<li><span 
 document.getElementById('weak').innerHTML=WEAK.map(function(x){return'<li><span class="ic">!</span>'+x+'</li>'}).join('');
 ['k1','k2','k4'].forEach(function(k){document.getElementById(k).dataset.v=0});
 /* Өмнө/дараа гулсуур — жишээ CV-ийн дээд хэсэг (v1 ба AI зөвлөгөөний дараах v4) */
-(function(){var ba=document.getElementById('ba');if(!ba)return;var r=document.getElementById('baR'),E=window.UFE&&UFE.esc||function(x){return x},v0=V[0],v1=V[V.length-1],nm=ME?ME[0]:'Б. Анужин',dir=ME?ME[1]:'UI/UX',crs=ME?ME[2]:'',st=window.UFE&&UFE.site?UFE.site(UFE.ME):'',dom=st?st.replace(/^https?:\/\//,'').replace(/\/$/,''):'портфолио холбоос';
+(function(){var ba=document.getElementById('ba');if(!ba)return;var r=document.getElementById('baR'),E=window.UFE&&UFE.esc||function(x){return x},v0=V[0],v1=V[V.length-1],nm=ME?ME[0]:'Ууганбаяр',dir=ME?ME[1]:'UI/UX',crs=ME?ME[2]:'',st=window.UFE&&UFE.site?UFE.site(UFE.ME):'',dom=st?st.replace(/^https?:\/\//,'').replace(/\/$/,''):'портфолио холбоос';
  var nw=v1.kw.filter(function(k){return v0.kw.indexOf(k)<0});
  document.getElementById('baB').innerHTML='<span class="lb">Өмнө · '+v0.n+' <b>'+v0.s+'</b></span><div class="nm">'+E(nm)+'</div><div class="sb">Оюутан · '+E(crs)+'</div>'+
   '<div class="rw"><span>Чиглэл</span><span class="miss">Бичээгүй</span></div><div class="rw"><span>Холбоос</span><span class="miss">Бичээгүй</span></div>'+

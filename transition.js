@@ -239,7 +239,7 @@
   function sv(o){ try{ localStorage.setItem('ufe-set', JSON.stringify(o)); }catch(e){} }
   function account(t, r){
     var emp = r === 'employer', S = ld();
-    var D = { n: emp ? 'Жишээ Tech' : 'Б. Анужин', m: emp ? 'hr@company.mn' : 'b25xx0000@ufe.edu.mn', ini: emp ? 'ЖT' : 'БА' };
+    var D = { n: emp ? 'Жишээ Tech' : 'Ууганбаяр', m: emp ? 'hr@company.mn' : 'b25xx0000@ufe.edu.mn', ini: emp ? 'ЖT' : 'У' };
     var st = document.createElement('style');
     st.textContent =
       '.uacc{position:fixed;right:24px;top:20px;z-index:8;display:flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:5px 16px 5px 5px;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);color:#fff;font:500 14px "Inter Tight",sans-serif;cursor:pointer;transition:background .25s}' +
