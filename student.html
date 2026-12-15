@@ -59,6 +59,22 @@ body{overflow:auto}
 .nb{margin-top:18px;max-width:640px}.nb summary{cursor:pointer;display:inline-flex;align-items:center;min-height:36px;font-size:14px;opacity:.85}.nb textarea{display:block;width:100%;min-height:80px;margin-top:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:12px;color:#fff;font:500 15px/1.45 "Inter Tight",sans-serif;padding:10px 12px;outline:0;resize:vertical}.nb textarea:focus{border-color:#5A3BFF}.nb small{display:block;opacity:.55;margin-top:6px}
 .lock{max-width:520px;font-size:18px;line-height:1.5;opacity:.8;margin-bottom:26px}
 @media(max-width:700px){.pjs.one .pj{grid-template-columns:1fr}.pjs.one .im{min-height:0;aspect-ratio:16/10}.facts{gap:12px 28px}.facts b{font-size:28px}.ev .row{grid-template-columns:1fr;gap:6px}.own .btn{margin-left:0}.sec{margin-top:60px}}
+
+/* Ур чадвар: зураасан мөрийн оронд карт тор */
+.evhead{display:flex;align-items:center;gap:16px;margin:4px 0 18px;flex-wrap:wrap}
+.evbar{position:relative;width:180px;height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.evbar u{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#320AFA,#9B87FF)}
+.ev .evhead .sum{margin:0;padding:0;background:none;border:0;font-size:14px;opacity:.75}
+.ev .evhead .sum b{font:600 14px inherit;opacity:1;color:#fff}
+.evg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.evg .row{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:16px;min-height:132px;padding:20px!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:20px;background:rgba(255,255,255,.035);transition:border-color .25s,background .25s}
+.evg .row:hover{border-color:rgba(155,135,255,.4)!important;background:rgba(155,135,255,.06)}
+.evg .row b{font:600 22px "Inter Tight",sans-serif;letter-spacing:-.01em}
+.evg .ok{display:flex;flex-wrap:wrap;gap:6px}
+.evg .ok a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:rgba(90,59,255,.2);border:1px solid rgba(155,135,255,.35);font-size:14px;line-height:1}
+.evg .ok>i{display:none}.evg .ok a::before{content:"✓";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#320AFA;color:#fff;font:800 10px Onest,sans-serif;flex:none}.evg .ok a{text-align:left;line-height:1.25}.evg .no i{margin-right:8px;vertical-align:middle}
+.evg .no{font-size:13px;line-height:1.45}
+@media(max-width:640px){.evg{grid-template-columns:1fr 1fr}.evg .row{min-height:116px;padding:16px!important}.evg .row b{font-size:18px}}
 </style>
 <link rel="stylesheet" href="modern.css">
 </head>
@@ -106,8 +122,8 @@ function render(i){var rt=document.getElementById('realTag');if(rt)rt.textConten
   return'<a class="c pj" href="projects.html" data-proj="'+esc(p[0])+'"><div class="im"><img src="'+UFE.pimg(pi)+'" alt="" loading="lazy"><span class="mono">'+(UFE.mine(pi)?'Өөрийн төсөл':'Жишээ зураг · Unsplash')+'</span></div><div class="tx"><span class="mono" style="opacity:.6">'+p[1]+' · '+p[3].join(', ')+'</span><h3>'+esc(p[0])+'</h3><p>'+esc(p[2])+'</p><div class="tm mono">Баг: '+p[4].map(function(m){return m[0]}).join(', ')+'</div></div></a>'}).join('')+'</div></section>';
  /* Ур чадвар бүр аль төслөөр нотлогдсон */
  var E=UFE.evidence(s),got=E.got,rows=s[3].map(function(k){var hit=E.map[k].map(function(n){return P.filter(function(p){return p[0]===n})[0]});
-  return'<div class="row"><b>'+esc(k)+'</b>'+(hit.length?'<span class="ok"><i aria-hidden="true">✓</i>'+hit.map(function(p){return'<a href="projects.html" data-proj="'+esc(p[0])+'">'+esc(p[0])+' →</a>'}).join(', ')+'</span>':'<span class="no"><i aria-hidden="true">✓</i>'+(mine?'Төсөлд хараахан тусгаагүй. Нэг жишээ нэмбэл итгэл төрнө.':'Төсөлд хараахан тусгагдаагүй')+'</span>')+'</div>'}).join('');
- h+='<section class="sec ev"><span class="mono" style="opacity:.6">02 · Ур чадвар</span><h2>Төслөөр нотлогдсон уу</h2>'+rows+'<p class="note sum">'+s[3].length+' ур чадвараас '+got+' нь төслөөр нотлогдсон.</p></section>';
+  return'<div class="row"><b>'+esc(k)+'</b>'+(hit.length?'<span class="ok"><i aria-hidden="true">✓</i>'+hit.map(function(p){return'<a href="projects.html" data-proj="'+esc(p[0])+'">'+esc(p[0])+' →</a>'}).join('')+'</span>':'<span class="no"><i aria-hidden="true">✓</i>'+(mine?'Төсөлд хараахан тусгаагүй. Нэг жишээ нэмбэл итгэл төрнө.':'Төсөлд хараахан тусгагдаагүй')+'</span>')+'</div>'}).join('');
+ h+='<section class="sec ev"><span class="mono" style="opacity:.6">02 · Ур чадвар</span><h2>Төслөөр нотлогдсон уу</h2><div class="evhead"><div class="evbar" role="img" aria-label="'+got+'/'+s[3].length+' нотлогдсон"><u style="width:'+Math.round(got/Math.max(1,s[3].length)*100)+'%"></u></div><p class="sum">'+s[3].length+' ур чадвараас <b>'+got+'</b> нь төслөөр нотлогдсон</p></div><div class="evg">'+rows+'</div></section>';
  /* Зөвхөн өөртөө: ур чадварт тохирох ажлын байр (санал болголт) */
  if(mine){var J=UFE.jobsFor(s).filter(function(m,k){return k===0||m.score>=25}).slice(0,3);h+='<section class="sec"><span class="mono" style="opacity:.6">Зөвхөн танд · Санал болголт</span><h2>Танд тохирох ажил</h2><div class="jobs">'+J.map(function(m){return'<div class="jb"><b class="sc">'+m.score+'</b><div><h3>'+esc(m.job.t)+'</h3><p>'+esc(m.why.slice(0,2).join(' · '))+'</p>'+(m.miss.length?'<p class="ms">Нэмбэл илүү тохирно: '+esc(m.miss.slice(0,3).join(', '))+'</p>':'')+'</div></div>'}).join('')+'</div><p class="note">Ажил олгогч эдгээр ур чадвараар хайхад таны портфолио дээр гарна. Дутуу ур чадвараа <a href="upload.html">төслөөр нотолбол</a> оноо өснө. Ажлын байрууд жишээ.</p></section>'}
  /* Төстэй оюутнууд: ижил чиглэл, ижил ур чадвараар */
